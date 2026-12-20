@@ -77,7 +77,7 @@ locking (`tools/clocks.sh`) and GPU counters (`tools/ncu.sh`). The server runs n
 
 **Data.** The kernel bench needs nothing downloaded: weights are random BF16 with a fixed seed and the routing is
 real, captured from vLLM serving LongBench-v2 prompts (`bench/op/qwen4_moe_prefill/routing.npz`). The correctness
-gate draws fresh windows from the full routing trace (298 MB, a release asset: `data/fetch_traces.sh`). The server
+gate draws fresh windows from the full routing trace (311 MB, an asset of the [v1.0 release](https://github.com/emcthye/moe-prefill-sm120/releases/tag/v1.0): `data/fetch_traces.sh`). The server
 runs need the Qwen4-35B-A3B checkpoint and LongBench-v2 (`bench/trace/fetch_longbench.sh`).
 
 **Install.**
@@ -104,7 +104,8 @@ Another card of the same model can sit about 4.5% off in absolute time; the rati
 
 **Raw data.** `results/prefill/` (JSONL per step and per final run; each row has median, p10, p90, error metrics
 and floors), `results/e2e/`, `results/correctness/`, `results/study/` (baseline studies: tactic sweeps, routing
-statistics). Nsight Compute reports (`.ncu-rep`, 4.2 GB) are release assets.
+statistics). Nsight Compute reports for every kept step at shapes 2 and 4 (38 `.ncu-rep` files, 1.3 GB; host name and IP
+fields blanked) are assets of the [v1.0 release](https://github.com/emcthye/moe-prefill-sm120/releases/tag/v1.0).
 
 ## Server runs
 
