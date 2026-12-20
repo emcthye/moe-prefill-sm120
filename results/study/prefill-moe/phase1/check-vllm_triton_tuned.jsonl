@@ -1,0 +1,32 @@
+{"check": "shapes n=1", "rel_l2": 0.004603767391912492, "worst_excess_over_tol": -0.007493286132812501, "finite": true, "pass": true}
+{"check": "shapes n=2", "rel_l2": 0.004786481532957077, "worst_excess_over_tol": -0.00645263671875, "finite": true, "pass": true}
+{"check": "shapes n=7", "rel_l2": 0.004425268415106791, "worst_excess_over_tol": -0.0076025390625, "finite": true, "pass": true}
+{"check": "shapes n=64", "rel_l2": 0.004507388504803136, "worst_excess_over_tol": -0.00505859375, "finite": true, "pass": true}
+{"check": "shapes n=127", "rel_l2": 0.004506955993750376, "worst_excess_over_tol": -0.0056909179687500006, "finite": true, "pass": true}
+{"check": "shapes n=128", "rel_l2": 0.004575988274437434, "worst_excess_over_tol": -0.00524749755859375, "finite": true, "pass": true}
+{"check": "shapes n=129", "rel_l2": 0.004540314882353558, "worst_excess_over_tol": -0.0056787109374999995, "finite": true, "pass": true}
+{"check": "shapes n=1000", "rel_l2": 0.004529123901063459, "worst_excess_over_tol": -0.0036962890625, "finite": true, "pass": true}
+{"check": "shapes n=2047", "rel_l2": 0.004542195650111495, "worst_excess_over_tol": -0.004040679931640626, "finite": true, "pass": true}
+{"check": "shapes n=2048", "rel_l2": 0.004525544968710591, "worst_excess_over_tol": -0.0030029296874999993, "finite": true, "pass": true}
+{"check": "shapes n=2049", "rel_l2": 0.0045213173873221366, "worst_excess_over_tol": -0.0037758684158325194, "finite": true, "pass": true}
+{"check": "shapes n=4095", "rel_l2": 0.004525467003692912, "worst_excess_over_tol": -0.002716407775878907, "finite": true, "pass": true}
+{"check": "shapes n=4097", "rel_l2": 0.004530786764705547, "worst_excess_over_tol": -0.0031597900390625006, "finite": true, "pass": true}
+{"check": "shapes n=7646", "rel_l2": 0.00452920023915316, "worst_excess_over_tol": -0.0031619262695312504, "finite": true, "pass": true}
+{"check": "shapes n=8192", "rel_l2": 0.00453251597762499, "worst_excess_over_tol": -0.002402343750000001, "finite": true, "pass": true}
+{"check": "routing same8 n=2048", "rel_l2": 0.004529676134738463, "worst_excess_over_tol": -0.00392578125, "finite": true, "pass": true}
+{"check": "routing spread n=2048", "rel_l2": 0.004530914114208055, "worst_excess_over_tol": -0.003046875000000001, "finite": true, "pass": true}
+{"check": "routing hot n=2048", "rel_l2": 0.004522664213324586, "worst_excess_over_tol": -0.004467773437500001, "finite": true, "pass": true}
+{"check": "routing slot-order n=2048", "rel_l2": 0.004534310694642273, "worst_excess_over_tol": -0.0037597656249999997, "finite": true, "pass": true}
+{"check": "routing same8 n=7646", "rel_l2": 0.004530693786580549, "worst_excess_over_tol": -0.0028881835937499996, "finite": true, "pass": true}
+{"check": "routing spread n=7646", "rel_l2": 0.004532062809949934, "worst_excess_over_tol": -0.002266845703125001, "finite": true, "pass": true}
+{"check": "routing hot n=7646", "rel_l2": 0.004535250107314608, "worst_excess_over_tol": -0.00318359375, "finite": true, "pass": true}
+{"check": "routing slot-order n=7646", "rel_l2": 0.004531288524066628, "worst_excess_over_tol": -0.003691406250000001, "finite": true, "pass": true}
+{"check": "empty slots 48 of 2048 rows", "rel_l2": 1.463422268802619e+19, "worst_excess_over_tol": 2.2136092888451462e+20, "finite": true, "pass": false, "empty_rows_zero": false, "required": false}
+{"check": "empty slots 30 of 7646 rows", "rel_l2": 5.853963932607734e+18, "worst_excess_over_tol": 2.2136092888451462e+20, "finite": true, "pass": false, "empty_rows_zero": false, "required": false}
+{"check": "values x*8.0 n=2048", "rel_l2": 0.004056737651636628, "worst_excess_over_tol": 0.3621875, "finite": true, "pass": true}
+{"check": "values x*0.125 n=2048", "rel_l2": 0.0043767468933450316, "worst_excess_over_tol": -0.009929988384246826, "finite": true, "pass": true}
+{"check": "determinism trace n=7646", "pass": true}
+{"check": "determinism skewed n=7646", "pass": true}
+{"check": "graph replay new-routing n=2048", "rel_l2": 0.00454054825427925, "worst_excess_over_tol": -0.0035937499999999997, "finite": true, "pass": true}
+{"check": "graph replay new-routing n=7646", "rel_l2": 0.00453558435888428, "worst_excess_over_tol": -0.0026220703125000005, "finite": true, "pass": true}
+{"summary": "PASS"}

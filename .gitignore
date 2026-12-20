@@ -1,0 +1,11 @@
+.venv
+.cache/
+out/
+__pycache__/
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+._*
+.DS_Store
+data/traces/*.npz
+data/e2e/

@@ -1,0 +1,32 @@
+{"check": "shapes n=1", "rel_l2": 0.872563804402898, "worst_excess_over_tol": 0.7953515625, "finite": true, "pass": false}
+{"check": "shapes n=2", "rel_l2": 0.8051463818701298, "worst_excess_over_tol": 0.69859375, "finite": true, "pass": false}
+{"check": "shapes n=7", "rel_l2": 0.804913819150038, "worst_excess_over_tol": 1.0134375, "finite": true, "pass": false}
+{"check": "shapes n=64", "rel_l2": 0.8410442928410407, "worst_excess_over_tol": 1.3181640625, "finite": true, "pass": false}
+{"check": "shapes n=127", "rel_l2": 0.8315407460667944, "worst_excess_over_tol": 1.42279296875, "finite": true, "pass": false}
+{"check": "shapes n=128", "rel_l2": 0.8262588567702491, "worst_excess_over_tol": 1.267421875, "finite": true, "pass": false}
+{"check": "shapes n=129", "rel_l2": 0.8391791840847109, "worst_excess_over_tol": 1.510390625, "finite": true, "pass": false}
+{"check": "shapes n=1000", "rel_l2": 0.8288843826070049, "worst_excess_over_tol": 1.51466796875, "finite": true, "pass": false}
+{"check": "shapes n=2047", "rel_l2": 0.831239850151219, "worst_excess_over_tol": 1.6659375, "finite": true, "pass": false}
+{"check": "shapes n=2048", "rel_l2": 0.827019393867376, "worst_excess_over_tol": 1.774375, "finite": true, "pass": false}
+{"check": "shapes n=2049", "rel_l2": 0.8281606069527856, "worst_excess_over_tol": 1.83765625, "finite": true, "pass": false}
+{"check": "shapes n=4095", "rel_l2": 0.8303180747976485, "worst_excess_over_tol": 2.446796875, "finite": true, "pass": false}
+{"check": "shapes n=4097", "rel_l2": 0.8298600678013762, "worst_excess_over_tol": 1.898125, "finite": true, "pass": false}
+{"check": "shapes n=7646", "rel_l2": 0.829029100018752, "worst_excess_over_tol": 1.957109375, "finite": true, "pass": false}
+{"check": "shapes n=8192", "rel_l2": 0.8294075007096493, "worst_excess_over_tol": 1.90265625, "finite": true, "pass": false}
+{"check": "routing same8 n=2048", "rel_l2": 0.8311838930633735, "worst_excess_over_tol": 1.692734375, "finite": true, "pass": false}
+{"check": "routing spread n=2048", "rel_l2": 0.8318440293445, "worst_excess_over_tol": 1.9925, "finite": true, "pass": false}
+{"check": "routing hot n=2048", "rel_l2": 0.8280870877169136, "worst_excess_over_tol": 1.9593359375, "finite": true, "pass": false}
+{"check": "routing slot-order n=2048", "rel_l2": 0.8327031499051581, "worst_excess_over_tol": 1.65349609375, "finite": true, "pass": false}
+{"check": "routing same8 n=7646", "rel_l2": 0.830061943673085, "worst_excess_over_tol": 2.043125, "finite": true, "pass": false}
+{"check": "routing spread n=7646", "rel_l2": 0.829810207689975, "worst_excess_over_tol": 2.0896875, "finite": true, "pass": false}
+{"check": "routing hot n=7646", "rel_l2": 0.829570340111054, "worst_excess_over_tol": 1.89546875, "finite": true, "pass": false}
+{"check": "routing slot-order n=7646", "rel_l2": 0.8284709452116049, "worst_excess_over_tol": 2.0415625, "finite": true, "pass": false}
+{"check": "empty slots 48 of 2048 rows", "rel_l2": 0.887729824065603, "worst_excess_over_tol": 2.599375, "finite": true, "pass": false, "empty_rows_zero": false}
+{"check": "empty slots 30 of 7646 rows", "rel_l2": 0.8393653351685368, "worst_excess_over_tol": 2.77125, "finite": true, "pass": false, "empty_rows_zero": false}
+{"check": "values x*8.0 n=2048", "rel_l2": 1.001397031617039, "worst_excess_over_tol": 142.3725, "finite": true, "pass": false}
+{"check": "values x*0.125 n=2048", "rel_l2": 0.18426743141383983, "worst_excess_over_tol": -0.00514404296875, "finite": true, "pass": false}
+{"check": "determinism trace n=7646", "pass": true}
+{"check": "determinism skewed n=7646", "pass": true}
+{"check": "graph replay new-routing n=2048", "pass": false, "error": "CUDA error: operation failed due to a previous error during capture"}
+{"check": "graph replay new-routing n=7646", "pass": false, "error": "CUDA error: operation failed due to a previous error during capture"}
+{"summary": "FAIL (29 checks)"}

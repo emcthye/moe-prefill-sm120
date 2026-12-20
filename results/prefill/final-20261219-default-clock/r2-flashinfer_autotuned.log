@@ -1,0 +1,48 @@
+2026-12-19 16:37:20,606 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/21 [00:00<?, ?profile/s]2026-12-19 16:37:20,702 - INFO - core.py:638 - flashinfer.jit: Building JIT module trtllm_utils; this can take several minutes on first use.
+2026-12-19 16:37:20,717 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,733 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,752 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  14%|█▍        | 3/21 [00:00<00:00, 26.62profile/s]2026-12-19 16:37:20,768 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,784 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,806 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,824 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,841 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,857 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  43%|████▎     | 9/21 [00:00<00:00, 43.97profile/s]2026-12-19 16:37:20,878 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,894 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,910 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,926 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,945 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,961 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  71%|███████▏  | 15/21 [00:00<00:00, 50.08profile/s]2026-12-19 16:37:20,981 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:20,996 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:21,012 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:21,037 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:21,053 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+2026-12-19 16:37:21,115 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm1 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:00<00:00, 44.76profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [00:00<00:00, 44.15profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/21 [00:00<?, ?profile/s]2026-12-19 16:37:21,132 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,148 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,164 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,179 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,195 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,211 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,227 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  33%|███▎      | 7/21 [00:00<00:00, 63.21profile/s]2026-12-19 16:37:21,243 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,264 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,281 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,296 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,312 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,328 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,343 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  67%|██████▋   | 14/21 [00:00<00:00, 61.46profile/s]2026-12-19 16:37:21,365 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,383 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,399 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,417 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,435 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,452 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+2026-12-19 16:37:21,468 - INFO - autotuner.py:3761 - flashinfer.jit: [Autotuner]: Skipped 8 unsupported tactic(s) for trtllm::fused_moe::gemm2 (enable debug logs to see details)
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:00<00:00, 58.87profile/s][AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [00:00<00:00, 59.69profile/s]
+2026-12-19 16:37:21,469 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+{"impl": "flashinfer_autotuned", "shape": "2", "n": 7646, "sample": "median", "distinct_experts": 223, "hottest_expert_rows": 4206, "unique_bytes": 1465630720, "rel_l2": 0.003229249223132612, "max_abs": 0.015625, "max_abs_over_ref_absmax": 0.006711409395973154, "atol_needed_at_rtol_0.02": 0.003583984375, "floor_rung1_us": 1764.0, "floor_rung2_us": 1401.8, "floor_rung3_us": 1060.9, "us_median": 2730.98, "us_p10": 2724.83, "us_p90": 2739.9, "pct_of_rung2_floor": 51.3, "time": "2026-12-19T16:37:21Z"}

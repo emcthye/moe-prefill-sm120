@@ -1,0 +1,32 @@
+{"check": "shapes n=1", "rel_l2": 0.016192430654527804, "worst_excess_over_tol": 0.00267578125, "finite": true, "pass": false}
+{"check": "shapes n=2", "rel_l2": 0.14595404570712872, "worst_excess_over_tol": 0.12791015625, "finite": true, "pass": false}
+{"check": "shapes n=7", "rel_l2": 0.05202970445466611, "worst_excess_over_tol": 0.065625, "finite": true, "pass": false}
+{"check": "shapes n=64", "rel_l2": 0.05838548441289009, "worst_excess_over_tol": 0.1134765625, "finite": true, "pass": false}
+{"check": "shapes n=127", "rel_l2": 0.05974493851246152, "worst_excess_over_tol": 0.173876953125, "finite": true, "pass": false}
+{"check": "shapes n=128", "rel_l2": 0.053265610508546696, "worst_excess_over_tol": 0.12119140625, "finite": true, "pass": false}
+{"check": "shapes n=129", "rel_l2": 0.060173963044574556, "worst_excess_over_tol": 0.15591796875, "finite": true, "pass": false}
+{"check": "shapes n=1000", "rel_l2": 0.05804755976699833, "worst_excess_over_tol": 0.158876953125, "finite": true, "pass": false}
+{"check": "shapes n=2047", "rel_l2": 0.05824765699616686, "worst_excess_over_tol": 0.200234375, "finite": true, "pass": false}
+{"check": "shapes n=2048", "rel_l2": 0.056536869539878416, "worst_excess_over_tol": 0.187021484375, "finite": true, "pass": false}
+{"check": "shapes n=2049", "rel_l2": 0.05748837001938329, "worst_excess_over_tol": 0.1681591796875, "finite": true, "pass": false}
+{"check": "shapes n=4095", "rel_l2": 0.05772616271549882, "worst_excess_over_tol": 0.19375244140625, "finite": true, "pass": false}
+{"check": "shapes n=4097", "rel_l2": 0.0575504471458472, "worst_excess_over_tol": 0.2564857482910156, "finite": true, "pass": false}
+{"check": "shapes n=7646", "rel_l2": 0.05699473176554892, "worst_excess_over_tol": 0.19423828125, "finite": true, "pass": false}
+{"check": "shapes n=8192", "rel_l2": 0.058232253954026786, "worst_excess_over_tol": 0.20638671875, "finite": true, "pass": false}
+{"check": "routing same8 n=2048", "rel_l2": 0.05763522307071538, "worst_excess_over_tol": 0.178203125, "finite": true, "pass": false}
+{"check": "routing spread n=2048", "rel_l2": 0.05797066698159316, "worst_excess_over_tol": 0.18921875, "finite": true, "pass": false}
+{"check": "routing hot n=2048", "rel_l2": 0.057632608482002766, "worst_excess_over_tol": 0.17001953125, "finite": true, "pass": false}
+{"check": "routing slot-order n=2048", "rel_l2": 0.056793785350267405, "worst_excess_over_tol": 0.1651171875, "finite": true, "pass": false}
+{"check": "routing same8 n=7646", "rel_l2": 0.058642869533043984, "worst_excess_over_tol": 0.2406298828125, "finite": true, "pass": false}
+{"check": "routing spread n=7646", "rel_l2": 0.05846625221333817, "worst_excess_over_tol": 0.18408935546875, "finite": true, "pass": false}
+{"check": "routing hot n=7646", "rel_l2": 0.05857011021217978, "worst_excess_over_tol": 0.2189990234375, "finite": true, "pass": false}
+{"check": "routing slot-order n=7646", "rel_l2": 0.05741389390089763, "worst_excess_over_tol": 0.2021795654296875, "finite": true, "pass": false}
+{"check": "empty slots 48 of 2048 rows", "rel_l2": 0.31925581729832286, "worst_excess_over_tol": 2.8025, "finite": true, "pass": false, "empty_rows_zero": false}
+{"check": "empty slots 30 of 7646 rows", "rel_l2": 0.1394358814407435, "worst_excess_over_tol": 2.880625, "finite": true, "pass": false, "empty_rows_zero": false}
+{"check": "values x*8.0 n=2048", "rel_l2": 0.05779833411563186, "worst_excess_over_tol": 13.445, "finite": true, "pass": false}
+{"check": "values x*0.125 n=2048", "rel_l2": 0.057679411837849304, "worst_excess_over_tol": -0.007511138916015625, "finite": true, "pass": false}
+{"check": "determinism trace n=7646", "pass": true}
+{"check": "determinism skewed n=7646", "pass": true}
+{"check": "graph replay new-routing n=2048", "pass": false, "error": "CUDA error: operation failed due to a previous error during capture"}
+{"check": "graph replay new-routing n=7646", "pass": false, "error": "CUDA error: operation failed due to a previous error during capture"}
+{"summary": "FAIL (29 checks)"}

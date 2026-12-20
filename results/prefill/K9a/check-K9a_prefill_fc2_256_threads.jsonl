@@ -1,0 +1,32 @@
+{"check": "shapes n=1", "rel_l2": 0.0031450716821803757, "worst_excess_over_tol": -0.0086273193359375, "finite": true, "pass": true}
+{"check": "shapes n=2", "rel_l2": 0.003372889893610637, "worst_excess_over_tol": -0.008277587890625, "finite": true, "pass": true}
+{"check": "shapes n=7", "rel_l2": 0.0032726134250262184, "worst_excess_over_tol": -0.008363037109375, "finite": true, "pass": true}
+{"check": "shapes n=64", "rel_l2": 0.003209519222932939, "worst_excess_over_tol": -0.00772705078125, "finite": true, "pass": true}
+{"check": "shapes n=127", "rel_l2": 0.0032481239290513978, "worst_excess_over_tol": -0.007311553955078124, "finite": true, "pass": true}
+{"check": "shapes n=128", "rel_l2": 0.0032391632391213943, "worst_excess_over_tol": -0.007713623046875, "finite": true, "pass": true}
+{"check": "shapes n=129", "rel_l2": 0.0032371949500935564, "worst_excess_over_tol": -0.00750732421875, "finite": true, "pass": true}
+{"check": "shapes n=1000", "rel_l2": 0.003222678899523164, "worst_excess_over_tol": -0.0068518066406249994, "finite": true, "pass": true}
+{"check": "shapes n=2047", "rel_l2": 0.003229549224583081, "worst_excess_over_tol": -0.0067578125, "finite": true, "pass": true}
+{"check": "shapes n=2048", "rel_l2": 0.0032248036622459847, "worst_excess_over_tol": -0.006201171875, "finite": true, "pass": true}
+{"check": "shapes n=2049", "rel_l2": 0.003227743602526792, "worst_excess_over_tol": -0.0068438720703125, "finite": true, "pass": true}
+{"check": "shapes n=4095", "rel_l2": 0.0032237936617655217, "worst_excess_over_tol": -0.006461639404296875, "finite": true, "pass": true}
+{"check": "shapes n=4097", "rel_l2": 0.0032252538720113806, "worst_excess_over_tol": -0.006857604980468749, "finite": true, "pass": true}
+{"check": "shapes n=7646", "rel_l2": 0.003230383062958865, "worst_excess_over_tol": -0.006112060546875001, "finite": true, "pass": true}
+{"check": "shapes n=8192", "rel_l2": 0.003226317955639316, "worst_excess_over_tol": -0.0065692138671875, "finite": true, "pass": true}
+{"check": "routing same8 n=2048", "rel_l2": 0.00322852024405572, "worst_excess_over_tol": -0.006875000000000001, "finite": true, "pass": true}
+{"check": "routing spread n=2048", "rel_l2": 0.0032232400839957618, "worst_excess_over_tol": -0.006278076171875001, "finite": true, "pass": true}
+{"check": "routing hot n=2048", "rel_l2": 0.003223615800802266, "worst_excess_over_tol": -0.007210998535156251, "finite": true, "pass": true}
+{"check": "routing slot-order n=2048", "rel_l2": 0.0032257066421515017, "worst_excess_over_tol": -0.006978759765625, "finite": true, "pass": true}
+{"check": "routing same8 n=7646", "rel_l2": 0.0032276537268523635, "worst_excess_over_tol": -0.006414794921875, "finite": true, "pass": true}
+{"check": "routing spread n=7646", "rel_l2": 0.0032268715363057156, "worst_excess_over_tol": -0.006464843750000001, "finite": true, "pass": true}
+{"check": "routing hot n=7646", "rel_l2": 0.0032288860378658704, "worst_excess_over_tol": -0.0067773437499999995, "finite": true, "pass": true}
+{"check": "routing slot-order n=7646", "rel_l2": 0.0032248854425205994, "worst_excess_over_tol": -0.00663604736328125, "finite": true, "pass": true}
+{"check": "values x*8.0 n=2048", "rel_l2": 0.003221982325832243, "worst_excess_over_tol": 0.23001953125, "finite": true, "pass": true}
+{"check": "values x*0.125 n=2048", "rel_l2": 0.0032230662875794235, "worst_excess_over_tol": -0.009960575103759766, "finite": true, "pass": true}
+{"check": "determinism trace n=7646", "pass": true}
+{"check": "determinism skewed n=7646", "pass": true}
+{"check": "graph replay new-routing n=2048", "rel_l2": 0.0032268611651583927, "worst_excess_over_tol": -0.007111816406250001, "finite": true, "pass": true}
+{"check": "graph replay new-routing n=7646", "rel_l2": 0.003228192111227087, "worst_excess_over_tol": -0.00641845703125, "finite": true, "pass": true}
+{"summary": "PASS"}
+{"check": "empty slots 48 of 2048 rows", "rel_l2": 0.0032327133206958543, "worst_excess_over_tol": -0.006575622558593751, "finite": true, "pass": true, "empty_rows_zero": true, "required": false}
+{"check": "empty slots 30 of 7646 rows", "rel_l2": 0.0032277924109836787, "worst_excess_over_tol": -0.006674804687500001, "finite": true, "pass": true, "empty_rows_zero": true, "required": false}

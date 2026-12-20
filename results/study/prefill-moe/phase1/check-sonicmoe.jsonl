@@ -1,0 +1,31 @@
+{"check": "shapes n=1", "rel_l2": 0.0031450716821803757, "worst_excess_over_tol": -0.0086273193359375, "finite": true, "pass": true}
+{"check": "shapes n=2", "rel_l2": 0.003372889893610637, "worst_excess_over_tol": -0.008277587890625, "finite": true, "pass": true}
+{"check": "shapes n=7", "rel_l2": 0.003272614174413281, "worst_excess_over_tol": -0.008363037109375, "finite": true, "pass": true}
+{"check": "shapes n=64", "rel_l2": 0.003209456470412117, "worst_excess_over_tol": -0.00772705078125, "finite": true, "pass": true}
+{"check": "shapes n=127", "rel_l2": 0.003248361142459666, "worst_excess_over_tol": -0.007311553955078124, "finite": true, "pass": true}
+{"check": "shapes n=128", "rel_l2": 0.0032393407536322385, "worst_excess_over_tol": -0.007713623046875, "finite": true, "pass": true}
+{"check": "shapes n=129", "rel_l2": 0.0032371242654652293, "worst_excess_over_tol": -0.00750732421875, "finite": true, "pass": true}
+{"check": "shapes n=1000", "rel_l2": 0.003222603343955798, "worst_excess_over_tol": -0.0068518066406249994, "finite": true, "pass": true}
+{"check": "shapes n=2047", "rel_l2": 0.003229622160185686, "worst_excess_over_tol": -0.0067578125, "finite": true, "pass": true}
+{"check": "shapes n=2048", "rel_l2": 0.003224768462977566, "worst_excess_over_tol": -0.006201171875, "finite": true, "pass": true}
+{"check": "shapes n=2049", "rel_l2": 0.0032277114474753826, "worst_excess_over_tol": -0.0068438720703125, "finite": true, "pass": true}
+{"check": "shapes n=4095", "rel_l2": 0.0032237789390160334, "worst_excess_over_tol": -0.006461639404296875, "finite": true, "pass": true}
+{"check": "shapes n=4097", "rel_l2": 0.003225322489048069, "worst_excess_over_tol": -0.006857604980468749, "finite": true, "pass": true}
+{"check": "shapes n=7646", "rel_l2": 0.0032303832713420706, "worst_excess_over_tol": -0.006112060546875001, "finite": true, "pass": true}
+{"check": "shapes n=8192", "rel_l2": 0.003226304488509148, "worst_excess_over_tol": -0.0065692138671875, "finite": true, "pass": true}
+{"check": "routing same8 n=2048", "rel_l2": 0.003228480823765666, "worst_excess_over_tol": -0.006875000000000001, "finite": true, "pass": true}
+{"check": "routing spread n=2048", "rel_l2": 0.003223192744395317, "worst_excess_over_tol": -0.006278076171875001, "finite": true, "pass": true}
+{"check": "routing hot n=2048", "rel_l2": 0.0032236048063065455, "worst_excess_over_tol": -0.007210998535156251, "finite": true, "pass": true}
+{"check": "routing slot-order n=2048", "rel_l2": 0.003225682862290702, "worst_excess_over_tol": -0.006978759765625, "finite": true, "pass": true}
+{"check": "routing same8 n=7646", "rel_l2": 0.0032276497370047723, "worst_excess_over_tol": -0.006414794921875, "finite": true, "pass": true}
+{"check": "routing spread n=7646", "rel_l2": 0.003226886099264156, "worst_excess_over_tol": -0.006464843750000001, "finite": true, "pass": true}
+{"check": "routing hot n=7646", "rel_l2": 0.0032289233457132526, "worst_excess_over_tol": -0.0067773437499999995, "finite": true, "pass": true}
+{"check": "routing slot-order n=7646", "rel_l2": 0.0032248737127791322, "worst_excess_over_tol": -0.00663604736328125, "finite": true, "pass": true}
+{"check": "values x*8.0 n=2048", "rel_l2": 0.003221954764407029, "worst_excess_over_tol": 0.23001953125, "finite": true, "pass": true}
+{"check": "values x*0.125 n=2048", "rel_l2": 0.003223169261848275, "worst_excess_over_tol": -0.009960575103759766, "finite": true, "pass": true}
+{"check": "determinism trace n=7646", "pass": true}
+{"check": "determinism skewed n=7646", "pass": true}
+{"check": "graph replay new-routing n=2048", "rel_l2": 0.00322691302709716, "worst_excess_over_tol": -0.007111816406250001, "finite": true, "pass": true}
+{"check": "graph replay new-routing n=7646", "rel_l2": 0.0032281540168661877, "worst_excess_over_tol": -0.00641845703125, "finite": true, "pass": true}
+{"summary": "PASS"}
+{"check": "empty slots 48 of 2048 rows", "pass": false, "required": false, "error": "CUDA error: an illegal memory access was encountered"}

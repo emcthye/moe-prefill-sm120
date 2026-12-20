@@ -1,0 +1,32 @@
+window 3507.3 ms, steps 10, per step: window 350.733 ms, busy 346.739 ms, idle 3.994 ms (1.1%), kernel time 348.086 ms (streams overlap 0.4%)
+ ms/step  share calls/step   us/call  grid / block (most common)  kernel
+  80.544  23.1%       20.0    4027.2  [30, 2, 8]/[256, 1, 1] x100  _qsa_sparse_paged_gqa_splitk_kernel
+  67.529  19.4%       80.0     844.1  [9664, 1, 1]/[256, 1, 1] x400  fused_moe_kernel
+  29.341   8.4%       31.0     946.5  [120, 24, 1]/[128, 2, 1] x300  nvjet_sm120_tst_mma_128x256x64_2_64x64x64_tmaAB_alignCD4_bz_TNNN
+  20.006   5.7%       79.0     253.2  [30584, 1, 1]/[128, 1, 1] x790  _hc_combine_norm_kernel
+  17.875   5.1%       91.0     196.4  [32, 60, 1]/[64, 4, 1] x810  nvjet_sm120_tst_mma_256x128x64_2_64x64x64_tmaAB_alignCD4_bz_TNNN
+  15.164   4.4%       81.0     187.2  [7646, 4, 1]/[128, 1, 1] x810  _hc_gate_mix_kernel
+  12.686   3.6%       40.0     317.1  [64, 9, 1]/[64, 4, 1] x400  nvjet_sm120_tst_mma_256x112x64_2_64x56x64_tmaAB_alignCD4_bz_TNNN
+  10.584   3.0%       10.0    1058.4  [30, 2, 1]/[512, 1, 1] x100  (anonymous namespace)::hisparse_gather_compact_kernel(char const*, char*, int const*, int 
+  10.301   3.0%       80.0     128.8  [240, 1, 1]/[256, 1, 1] x800  nvjet_sm120_tst_mma_96x128x64_3_96x16x64_tmaAB_alignCD4_bz_TNNN
+   7.889   2.3%       40.0     197.2  [7646, 1, 1]/[256, 1, 1] x400  void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFlo
+   7.507   2.2%       30.0     250.2  [188, 1, 1]/[1024, 1, 1] x200  void vllm::persistent::persistent_topk_kernel<512, 4u, float>(vllm::persistent::Persistent
+   6.129   1.8%       20.0     306.5  [1, 67, 31]/[128, 1, 1] x100  _qsa_mqa_paged_prefill_kernel
+   5.674   1.6%       30.0     189.1  [160, 1, 1]/[384, 1, 1] x300  kernel_cutlass_kernel_flashinfergdn_kernelsdelta_rule_dsldelta_rule_cp_sm120CPDeltaRulePre
+   4.936   1.4%       30.0     164.5  [476, 48, 1]/[128, 1, 1] x300  _fused_post_conv_kernel
+   4.898   1.4%       30.0     163.3  [982, 32, 1]/[128, 1, 1] x300  _causal_conv1d_fwd_kernel
+   4.181   1.2%       80.0      52.3  [7646, 1, 1]/[32, 1, 1] x400  void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_ke
+   3.549   1.0%       40.0      88.7  [64, 6, 1]/[64, 4, 1] x400  nvjet_sm120_tst_mma_128x176x64_2_32x88x64_tmaAB_alignCD4_bz_TNNN
+   3.542   1.0%       30.0     118.1  [160, 1, 1]/[384, 1, 1] x300  kernel_cutlass_kernel_flashinfergdn_kernelsdelta_rule_dsldelta_rule_cp_sm120CPDeltaRuleMNP
+   3.254   0.9%      180.0      18.1  [120, 1, 1]/[128, 1, 1] x600  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+   3.161   0.9%        1.0    3160.5  [122336, 1, 1]/[128, 1, 1] x10  _lookup_ple_embedding_from_pinned_kernel
+   2.807   0.8%       10.0     280.7  [60928, 1, 1]/[128, 1, 1] x10  void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native:
+   2.615   0.8%       20.0     130.8  [30, 16, 1]/[64, 1, 1] x100  _qsa_merge_splitk_kernel
+   2.584   0.7%       30.0      86.1  [61168, 1, 1]/[32, 1, 1] x300  layer_norm_fwd_kernel
+   2.441   0.7%       30.0      81.4  [1, 4, 960]/[128, 1, 1] x300  fused_sigmoid_gating_delta_rule_update_kernel
+   2.197   0.6%       40.0      54.9  [240, 2, 1]/[256, 1, 1] x400  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8
+   2.041   0.6%       10.0     204.1  [30, 536, 1]/[64, 1, 1] x100  _qsa_mqa_paged_uniform_kernel
+   2.035   0.6%       10.0     203.5  [143385, 1, 1]/[32, 1, 1] x100  _qsa_prepare_kernel
+   1.360   0.4%       30.0      45.3  [3808, 1, 1]/[128, 1, 1] x300  kernel_cutlass_kernel_flashinfergdn_kernelsdelta_rule_dsldelta_rule_cp_sm120CPDeltaRuleTPr
+   1.120   0.3%       40.0      28.0  [640, 1, 1]/[128, 2, 1] x400  nvjet_sm120_tst_mma_128x96x64_3_64x24x64_tmaAB_alignCD4_bz_TNNN
+   1.003   0.3%       30.0      33.4  [64, 1, 1]/[256, 1, 1] x300  kernel_cutlass_kernel_flashinfergdn_kernelsdelta_rule_dsldelta_rule_cp_sm120CPDeltaRuleFix

@@ -1,0 +1,12 @@
+~/moe-prefill-sm120/.venv/lib/python3.14/site-packages/flashinfer/testing/utils.py:1680: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+[INFO] args = Namespace(routine='unified_moe', no_cuda_graph=False, use_cupti=False, use_cuda_events=False, refcheck=False, allow_output_mismatch=False, random_seed=42, verbose=2, output_path='<repo>/results/flashinfer-tool/20261220/tool.csv', num_iters=30, dry_run_iters=5, autotune_cache=None, case_tag=None, generate_repro_command=False, repro_command='', enable_pdl=False, num_tokens=7646, hidden_size=2048, num_experts=256, top_k=8, input_dtype='bfloat16', intermediate_size=512, backends=['cutlass', 'cutile', 'cudnn_frost'], quant_variant='bf16', activation_type=ActivationType.Swiglu, swiglu_limit=None, routed_scaling_factor=1.0, capture_telemetry=False, autotune=False)
+[INFO] Running unified_moe
+[INFO] FlashInfer version: 0.7.6
+[VVERBOSE] gpu_name = 'NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition'
+[VVERBOSE] num_active_experts = 256
+[PERF] cutlass        :: median time 2.801 ms; std 0.001 ms; achieved tflops 137.388 TFLOPs/sec; achieved tb_per_sec 0.597 TB/sec
+[VVERBOSE] num_active_experts = 256
+[PERF] cutile         :: median time 2.211 ms; std 0.003 ms; achieved tflops 174.061 TFLOPs/sec; achieved tb_per_sec 0.757 TB/sec
+[VVERBOSE] num_active_experts = 256
+[PERF] cudnn_frost    :: median time 1.940 ms; std 0.001 ms; achieved tflops 198.378 TFLOPs/sec; achieved tb_per_sec 0.863 TB/sec

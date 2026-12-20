@@ -1,0 +1,124 @@
+{
+ "tag": "qwen4-config-p-longbench-v2-prefill",
+ "users": 8,
+ "prompt_target": 126000,
+ "gen": 1,
+ "wall_s": 44.0,
+ "topk_ids_shape": [
+  8,
+  126000,
+  40,
+  8
+ ],
+ "dataset_sha256": "15d61c22d92c96900b3c4948b6aeea218d3214b676a65df48e7b8555604c7fe2",
+ "server_version": {
+  "version": "0.1.dev26393+gf247de72b"
+ },
+ "sampling": "model defaults (generation_config.json), per-user seed, ignore_eos",
+ "per_user": [
+  {
+   "user": 0,
+   "id": "66ead7bd5a08c7b9b35dca7a",
+   "domain": "Single-Document QA",
+   "sub_domain": "Academic",
+   "prompt_len": 126000,
+   "seed": 1000,
+   "start_s": 0.0,
+   "total_s": 27.98,
+   "completion_tokens": 1,
+   "routing_rows": 126000,
+   "text_head": "We"
+  },
+  {
+   "user": 1,
+   "id": "66ebc04a5a08c7b9b35de740",
+   "domain": "Single-Document QA",
+   "sub_domain": "Academic",
+   "prompt_len": 126001,
+   "seed": 1001,
+   "start_s": 0.02,
+   "total_s": 23.11,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  },
+  {
+   "user": 2,
+   "id": "66ebcc335a08c7b9b35df8b6",
+   "domain": "Single-Document QA",
+   "sub_domain": "Literary",
+   "prompt_len": 126001,
+   "seed": 1002,
+   "start_s": 0.02,
+   "total_s": 6.66,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  },
+  {
+   "user": 3,
+   "id": "66ebd2475a08c7b9b35e0155",
+   "domain": "Single-Document QA",
+   "sub_domain": "Literary",
+   "prompt_len": 126001,
+   "seed": 1003,
+   "start_s": 0.04,
+   "total_s": 33.44,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  },
+  {
+   "user": 4,
+   "id": "66ebd34d5a08c7b9b35e035d",
+   "domain": "Single-Document QA",
+   "sub_domain": "Literary",
+   "prompt_len": 126001,
+   "seed": 1004,
+   "start_s": 0.05,
+   "total_s": 17.27,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  },
+  {
+   "user": 5,
+   "id": "66ebd55f5a08c7b9b35e0698",
+   "domain": "Single-Document QA",
+   "sub_domain": "Literary",
+   "prompt_len": 126001,
+   "seed": 1005,
+   "start_s": 0.07,
+   "total_s": 12.07,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  },
+  {
+   "user": 6,
+   "id": "66ebdd1c5a08c7b9b35e113b",
+   "domain": "Code Repository Understanding",
+   "sub_domain": "Code repo QA",
+   "prompt_len": 126077,
+   "seed": 1006,
+   "start_s": 0.08,
+   "total_s": 38.58,
+   "completion_tokens": 1,
+   "routing_rows": 126077,
+   "text_head": "The"
+  },
+  {
+   "user": 7,
+   "id": "66ebeb5a5a08c7b9b35e1ba5",
+   "domain": "Single-Document QA",
+   "sub_domain": "Academic",
+   "prompt_len": 126001,
+   "seed": 1007,
+   "start_s": 0.09,
+   "total_s": 43.9,
+   "completion_tokens": 1,
+   "routing_rows": 126001,
+   "text_head": "The"
+  }
+ ]
+}

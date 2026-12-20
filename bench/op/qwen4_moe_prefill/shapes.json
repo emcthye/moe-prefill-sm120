@@ -1,0 +1,7 @@
+{
+  "0": {"init_kwargs": null, "input_kwargs": {"n": 2048, "seed": 0, "sample": "median"}},
+  "1": {"init_kwargs": null, "input_kwargs": {"n": 4096, "seed": 1, "sample": "median"}},
+  "2": {"init_kwargs": null, "input_kwargs": {"n": 7646, "seed": 2, "sample": "median"}},
+  "3": {"init_kwargs": null, "input_kwargs": {"n": 8192, "seed": 3, "sample": "median"}},
+  "4": {"init_kwargs": null, "input_kwargs": {"n": 7646, "seed": 4, "sample": "skewed"}}
+}

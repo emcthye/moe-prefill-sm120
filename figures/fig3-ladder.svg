@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="The kernel ladder at 7,646 tokens, RTX PRO 6000 Blackwell Server Edition">
+<title>The kernel ladder at 7,646 tokens, RTX PRO 6000 Blackwell Server Edition</title>
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="40.0" y="46.0" font-size="22" fill="#191919" text-anchor="start" font-weight="600" >The kernel ladder at 7,646 tokens, RTX PRO 6000 Blackwell Server Edition</text>
+<text x="40.0" y="74.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400" >Each milestone changes one lever. Median of 50 replays x 2 rounds; whiskers p10–p90. CUDA-graph replay, L2 flushed before each, SM clock locked at 2,250 MHz.</text>
+<text x="40.0" y="655.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" >Source: final-20261219/ (every milestone re-timed in one session). Lower is better.</text>
+<line x1="110.0" y1="585.0" x2="1010.0" y2="585.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="100.0" y="589.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">0</text>
+<line x1="110.0" y1="493.7" x2="1010.0" y2="493.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="100.0" y="497.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">500</text>
+<line x1="110.0" y1="402.3" x2="1010.0" y2="402.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="100.0" y="406.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">1,000</text>
+<line x1="110.0" y1="311.0" x2="1010.0" y2="311.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="100.0" y="315.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">1,500</text>
+<line x1="110.0" y1="219.6" x2="1010.0" y2="219.6" stroke="#e7e7e7" stroke-width="1"/>
+<text x="100.0" y="223.6" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">2,000</text>
+<line x1="110.0" y1="128.3" x2="1010.0" y2="128.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="100.0" y="132.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">2,500</text>
+<text x="48.0" y="347.5" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 48.0 347.5)">µs per call</text>
+<line x1="110.0" y1="174.8" x2="1010.0" y2="174.8" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1020.0" y="178.8" font-size="13" fill="#191919" text-anchor="start" font-weight="400" >Stock 2,245</text>
+<line x1="110.0" y1="211.1" x2="1010.0" y2="211.1" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1020.0" y="215.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400" >Tuned Triton 2,047</text>
+<line x1="110.0" y1="391.2" x2="1010.0" y2="391.2" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1020.0" y="395.2" font-size="13" fill="#191919" text-anchor="start" font-weight="400" >Byte floor 1,061</text>
+<path d="M132.6,585.0 V132.8 Q132.6,128.8 136.6,128.8 H152.6 Q156.6,128.8 156.6,132.8 V585.0 Z" fill="#257de0"/>
+<line x1="144.6" y1="125.2" x2="144.6" y2="132.2" stroke="#191919" stroke-width="1"/>
+<line x1="140.6" y1="125.2" x2="148.6" y2="125.2" stroke="#191919" stroke-width="1"/>
+<line x1="140.6" y1="132.2" x2="148.6" y2="132.2" stroke="#191919" stroke-width="1"/>
+<text x="144.6" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K0</text>
+<text x="144.6" y="115.2" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" >2,497</text>
+<path d="M201.8,585.0 V161.4 Q201.8,157.4 205.8,157.4 H221.8 Q225.8,157.4 225.8,161.4 V585.0 Z" fill="#257de0"/>
+<line x1="213.8" y1="153.3" x2="213.8" y2="159.2" stroke="#191919" stroke-width="1"/>
+<line x1="209.8" y1="153.3" x2="217.8" y2="153.3" stroke="#191919" stroke-width="1"/>
+<line x1="209.8" y1="159.2" x2="217.8" y2="159.2" stroke="#191919" stroke-width="1"/>
+<text x="213.8" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K1</text>
+<path d="M271.1,585.0 V159.1 Q271.1,155.1 275.1,155.1 H291.1 Q295.1,155.1 295.1,159.1 V585.0 Z" fill="#257de0"/>
+<line x1="283.1" y1="152.3" x2="283.1" y2="157.0" stroke="#191919" stroke-width="1"/>
+<line x1="279.1" y1="152.3" x2="287.1" y2="152.3" stroke="#191919" stroke-width="1"/>
+<line x1="279.1" y1="157.0" x2="287.1" y2="157.0" stroke="#191919" stroke-width="1"/>
+<text x="283.1" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K2</text>
+<path d="M340.3,585.0 V246.3 Q340.3,242.3 344.3,242.3 H360.3 Q364.3,242.3 364.3,246.3 V585.0 Z" fill="#257de0"/>
+<line x1="352.3" y1="235.3" x2="352.3" y2="244.7" stroke="#191919" stroke-width="1"/>
+<line x1="348.3" y1="235.3" x2="356.3" y2="235.3" stroke="#191919" stroke-width="1"/>
+<line x1="348.3" y1="244.7" x2="356.3" y2="244.7" stroke="#191919" stroke-width="1"/>
+<text x="352.3" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K3a</text>
+<path d="M409.5,585.0 V263.4 Q409.5,259.4 413.5,259.4 H429.5 Q433.5,259.4 433.5,263.4 V585.0 Z" fill="#257de0"/>
+<line x1="421.5" y1="255.9" x2="421.5" y2="262.5" stroke="#191919" stroke-width="1"/>
+<line x1="417.5" y1="255.9" x2="425.5" y2="255.9" stroke="#191919" stroke-width="1"/>
+<line x1="417.5" y1="262.5" x2="425.5" y2="262.5" stroke="#191919" stroke-width="1"/>
+<text x="421.5" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K4a</text>
+<path d="M478.8,585.0 V298.7 Q478.8,294.7 482.8,294.7 H498.8 Q502.8,294.7 502.8,298.7 V585.0 Z" fill="#257de0"/>
+<line x1="490.8" y1="293.8" x2="490.8" y2="305.1" stroke="#191919" stroke-width="1"/>
+<line x1="486.8" y1="293.8" x2="494.8" y2="293.8" stroke="#191919" stroke-width="1"/>
+<line x1="486.8" y1="305.1" x2="494.8" y2="305.1" stroke="#191919" stroke-width="1"/>
+<text x="490.8" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K5a</text>
+<path d="M548.0,585.0 V310.1 Q548.0,306.1 552.0,306.1 H568.0 Q572.0,306.1 572.0,310.1 V585.0 Z" fill="#257de0"/>
+<line x1="560.0" y1="302.2" x2="560.0" y2="313.0" stroke="#191919" stroke-width="1"/>
+<line x1="556.0" y1="302.2" x2="564.0" y2="302.2" stroke="#191919" stroke-width="1"/>
+<line x1="556.0" y1="313.0" x2="564.0" y2="313.0" stroke="#191919" stroke-width="1"/>
+<text x="560.0" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K6a</text>
+<path d="M617.2,585.0 V318.2 Q617.2,314.2 621.2,314.2 H637.2 Q641.2,314.2 641.2,318.2 V585.0 Z" fill="#257de0"/>
+<line x1="629.2" y1="310.9" x2="629.2" y2="322.3" stroke="#191919" stroke-width="1"/>
+<line x1="625.2" y1="310.9" x2="633.2" y2="310.9" stroke="#191919" stroke-width="1"/>
+<line x1="625.2" y1="322.3" x2="633.2" y2="322.3" stroke="#191919" stroke-width="1"/>
+<text x="629.2" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K7b</text>
+<path d="M686.5,585.0 V323.8 Q686.5,319.8 690.5,319.8 H706.5 Q710.5,319.8 710.5,323.8 V585.0 Z" fill="#257de0"/>
+<line x1="698.5" y1="315.8" x2="698.5" y2="325.0" stroke="#191919" stroke-width="1"/>
+<line x1="694.5" y1="315.8" x2="702.5" y2="315.8" stroke="#191919" stroke-width="1"/>
+<line x1="694.5" y1="325.0" x2="702.5" y2="325.0" stroke="#191919" stroke-width="1"/>
+<text x="698.5" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K8a</text>
+<path d="M755.7,585.0 V326.2 Q755.7,322.2 759.7,322.2 H775.7 Q779.7,322.2 779.7,326.2 V585.0 Z" fill="#257de0"/>
+<line x1="767.7" y1="321.3" x2="767.7" y2="332.8" stroke="#191919" stroke-width="1"/>
+<line x1="763.7" y1="321.3" x2="771.7" y2="321.3" stroke="#191919" stroke-width="1"/>
+<line x1="763.7" y1="332.8" x2="771.7" y2="332.8" stroke="#191919" stroke-width="1"/>
+<text x="767.7" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K9b</text>
+<path d="M824.9,585.0 V331.4 Q824.9,327.4 828.9,327.4 H844.9 Q848.9,327.4 848.9,331.4 V585.0 Z" fill="#257de0"/>
+<line x1="836.9" y1="326.4" x2="836.9" y2="335.8" stroke="#191919" stroke-width="1"/>
+<line x1="832.9" y1="326.4" x2="840.9" y2="326.4" stroke="#191919" stroke-width="1"/>
+<line x1="832.9" y1="335.8" x2="840.9" y2="335.8" stroke="#191919" stroke-width="1"/>
+<text x="836.9" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K10a</text>
+<path d="M894.2,585.0 V338.2 Q894.2,334.2 898.2,334.2 H914.2 Q918.2,334.2 918.2,338.2 V585.0 Z" fill="#257de0"/>
+<line x1="906.2" y1="330.3" x2="906.2" y2="340.3" stroke="#191919" stroke-width="1"/>
+<line x1="902.2" y1="330.3" x2="910.2" y2="330.3" stroke="#191919" stroke-width="1"/>
+<line x1="902.2" y1="340.3" x2="910.2" y2="340.3" stroke="#191919" stroke-width="1"/>
+<text x="906.2" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K12a</text>
+<path d="M963.4,585.0 V340.2 Q963.4,336.2 967.4,336.2 H983.4 Q987.4,336.2 987.4,340.2 V585.0 Z" fill="#257de0"/>
+<line x1="975.4" y1="335.6" x2="975.4" y2="345.3" stroke="#191919" stroke-width="1"/>
+<line x1="971.4" y1="335.6" x2="979.4" y2="335.6" stroke="#191919" stroke-width="1"/>
+<line x1="971.4" y1="345.3" x2="979.4" y2="345.3" stroke="#191919" stroke-width="1"/>
+<text x="975.4" y="607.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400" >K14a</text>
+<text x="975.4" y="325.6" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" >1,362</text>
+<text x="560.0" y="631.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400" >Kept kernel at each step (every K11 and K13 candidate failed and was not kept)</text>
+</svg>

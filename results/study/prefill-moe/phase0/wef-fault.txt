@@ -1,0 +1,1 @@
+gather.cu:269 cudaEventSynchronize(b) -> an illegal instruction was encountered

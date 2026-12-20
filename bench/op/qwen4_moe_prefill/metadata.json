@@ -1,0 +1,70 @@
+{
+  "id": "qwen4_moe_prefill",
+  "status": "trace_reference",
+  "dtype": "bf16",
+  "dtype_compute": "BF16 weights and activations, fp32 accumulation; SiLU-gate in fp32 or bf16; fp32 weighted sum over top-8; one bf16 rounding of the output",
+  "input_dtypes": {
+    "x": "bf16",
+    "w13": "bf16",
+    "w2": "bf16",
+    "topk_weights": "fp32",
+    "topk_ids": "int32"
+  },
+  "output_dtypes": {
+    "out": "bf16"
+  },
+  "origin": {
+    "framework": "vLLM 0.1.dev26393+gf247de72b, Qwen4-35B-A3B routed experts, every decoder layer, config P (TP1, one RTX PRO 6000 Blackwell Server Edition, 61 users at 128K context, chunked prefill, max-num-batched-tokens 8192)",
+    "symbol": "vllm.model_executor.layers.fused_moe.experts.flashinfer_cutlass_moe.FlashInferExperts (w13 stored as w31 = [up; gate] after swap_w13_to_w31)",
+    "module": "flashinfer.fused_moe.cutlass_fused_moe (CUTLASS sm80-path grouped GEMM; at prefill vLLM's warm-up picks FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage and FC2 MoeFCGemm 128x128x64)"
+  },
+  "phase": "prefill",
+  "routing_source": "data/traces/qwen4-config-p-longbench-v2-prefill.npz (vLLM --enable-return-routed-experts, 8 LongBench-v2 prompts of 126K tokens, every prompt row x 40 layers) plus data/traces/qwen4-config-p-longbench-v2.npz for the decode rows of a mixed step; samples chosen by bench/trace/select_prefill_samples.py (data/traces/qwen4-config-p-longbench-v2-prefill-samples.json)",
+  "benchmark_contract": {
+    "correctness_min_cases": 3,
+    "correctness_tolerances": {
+      "output": {
+        "atol": 0.01,
+        "rtol": 0.02,
+        "max_rel_l2": 0.01
+      }
+    }
+  },
+  "shapes": {
+    "0": {
+      "description": "2048 tokens = 2048 consecutive prompt tokens of one user at one layer; 197 distinct experts, hottest expert 1061 rows (trace median of 19520 chunks: distinct p10 159, median 197, p90 226; hottest median 1315, uniform routing would give 64)",
+      "production_performance": {
+        "performance_us": 1099.6,
+        "source": "vLLM config P MoE path (FlashInferExperts -> flashinfer cutlass_fused_moe with the variants vLLM's warm-up picks: FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage, FC2 MoeFCGemm 128x128x64), bench/prefill_bench.py --impl flashinfer_vllm, SM clock locked 2250 MHz, CUDA graph, L2 flushed before each of 50 replays, median of 50 (rel L2 vs reference 0.0032)"
+      }
+    },
+    "1": {
+      "description": "4096 tokens = 4096 consecutive prompt tokens of one user at one layer; 209 distinct experts, hottest expert 3394 rows (trace median of 9600 chunks: distinct p10 178, median 209, p90 236; hottest median 2561, uniform routing would give 128)",
+      "production_performance": {
+        "performance_us": 1489.79,
+        "source": "vLLM config P MoE path (FlashInferExperts -> flashinfer cutlass_fused_moe with the variants vLLM's warm-up picks: FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage, FC2 MoeFCGemm 128x128x64), bench/prefill_bench.py --impl flashinfer_vllm, SM clock locked 2250 MHz, CUDA graph, L2 flushed before each of 50 replays, median of 50 (rel L2 vs reference 0.0032)"
+      }
+    },
+    "2": {
+      "description": "7646 tokens = 7616 consecutive prompt tokens of one user at one layer + 30 decode tokens; 223 distinct experts, hottest expert 4206 rows (trace median of 5120 chunks: distinct p10 192, median 219, p90 242; hottest median 4642, uniform routing would give 238); a config P prefill step (7616-token chunk + ~30 decoding users), nearly every prefill step",
+      "production_performance": {
+        "performance_us": 2261.12,
+        "source": "vLLM config P MoE path (FlashInferExperts -> flashinfer cutlass_fused_moe with the variants vLLM's warm-up picks: FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage, FC2 MoeFCGemm 128x128x64), bench/prefill_bench.py --impl flashinfer_vllm, SM clock locked 2250 MHz, CUDA graph, L2 flushed before each of 50 replays, median of 50 (rel L2 vs reference 0.0032)"
+      }
+    },
+    "3": {
+      "description": "8192 tokens = 8192 consecutive prompt tokens of one user at one layer; 220 distinct experts, hottest expert 4624 rows (trace median of 4800 chunks: distinct p10 193, median 220, p90 242; hottest median 4989, uniform routing would give 256)",
+      "production_performance": {
+        "performance_us": 2369.06,
+        "source": "vLLM config P MoE path (FlashInferExperts -> flashinfer cutlass_fused_moe with the variants vLLM's warm-up picks: FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage, FC2 MoeFCGemm 128x128x64), bench/prefill_bench.py --impl flashinfer_vllm, SM clock locked 2250 MHz, CUDA graph, L2 flushed before each of 50 replays, median of 50 (rel L2 vs reference 0.0032)"
+      }
+    },
+    "4": {
+      "description": "7646 tokens = 7616 consecutive prompt tokens of one user at one layer + 30 decode tokens; 214 distinct experts, hottest expert 6954 rows (90th percentile of the hottest-expert count over 5120 chunks: one expert takes most of the chunk); a config P prefill step (7616-token chunk + ~30 decoding users), nearly every prefill step",
+      "production_performance": {
+        "performance_us": 2412.5,
+        "source": "vLLM config P MoE path (FlashInferExperts -> flashinfer cutlass_fused_moe with the variants vLLM's warm-up picks: FC1 Fused_Moe_Kernel_sm80 64x128x64 3-stage, FC2 MoeFCGemm 128x128x64), bench/prefill_bench.py --impl flashinfer_vllm, SM clock locked 2250 MHz, CUDA graph, L2 flushed before each of 50 replays, median of 50 (rel L2 vs reference 0.0032)"
+      }
+    }
+  }
+}

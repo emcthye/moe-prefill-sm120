@@ -1,0 +1,5 @@
+{"bench":"cache_hint","form":"cpasync_nohint","launch":"no error","vectors_ok":128}
+{"bench":"cache_hint","form":"cpasync","launch":"no error","vectors_ok":128}
+{"bench":"cache_hint","form":"cpasync_srcsize","launch":"no error","vectors_ok":128}
+{"bench":"cache_hint","form":"ldg","launch":"no error","vectors_ok":128}
+{"bench":"cache_hint","form":"bulk","launch":"no error","vectors_ok":128}

@@ -1,0 +1,4 @@
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2113543 > 1048576). Running this sequence through the model will result in indexing errors
+built 8 prompts in 13 s, lengths 126000-126077
+{"users": 8, "gen": 1, "wall_s": 44.0, "topk_ids_shape": [8, 126000, 40, 8]}
