@@ -1,0 +1,10 @@
+{
+  "10": {"init_kwargs": null, "input_kwargs": {"n": 2048, "seed": 10, "sample": "math"}},
+  "11": {"init_kwargs": null, "input_kwargs": {"n": 2048, "seed": 11, "sample": "mixed"}},
+  "12": {"init_kwargs": null, "input_kwargs": {"n": 2048, "seed": 12, "sample": "mixedeven"}},
+  "13": {"init_kwargs": null, "input_kwargs": {"n": 2048, "seed": 13, "sample": "even"}},
+  "14": {"init_kwargs": null, "input_kwargs": {"n": 7616, "seed": 14, "sample": "math"}},
+  "15": {"init_kwargs": null, "input_kwargs": {"n": 7616, "seed": 15, "sample": "mixed"}},
+  "16": {"init_kwargs": null, "input_kwargs": {"n": 7616, "seed": 16, "sample": "mixedeven"}},
+  "17": {"init_kwargs": null, "input_kwargs": {"n": 7616, "seed": 17, "sample": "even"}}
+}

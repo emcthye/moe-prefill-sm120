@@ -165,6 +165,27 @@ python3 bench/flashinfer_backends.py --summarize results/flashinfer-backends/202
 On the RTX PRO 6000 Blackwell Server Edition, `specialized` takes 1,394 µs at 7,646 tokens and is 1.17× to 1.49× faster than the fastest of the
 other four, depending on the batch. The six runs of one backend differ by up to 3.3%.
 
+**Other prompts.** The batches above come from 8 long documents, one document per batch, and their routing is very uneven: one
+expert receives 52% to 91% of the tokens. To check other cases, routing was also recorded for 80 more documents from all
+LongBench-v2 categories and for 300 GSM8K questions. No kind of prompt routes evenly, but batches that mix many documents are
+less uneven. `specialized` stayed the fastest backend on every batch:
+
+| Batch | Busiest expert, 2,048 tokens | Speed-up over the fastest other | Busiest expert, 7,616 tokens | Speed-up over the fastest other |
+|---|---|---|---|---|
+| GSM8K questions | 55% | 1.15× | 56% | 1.43× |
+| 256-token pieces of different documents | 25% | 1.12× | 22% | 1.42× |
+| The same, among the most even | 16% | 1.13× | 14% | 1.40× |
+| Synthetic, every expert equally likely | 4% | 1.09× | 4% | 1.40× |
+
+Each number is the mean of two runs. To time these batches:
+
+```bash
+ROUNDS=1 ARGS=--mixed scripts/flashinfer_backends.sh <gpu> out/flashinfer-backends-mixed
+```
+
+The raw runs, and how uneven each kind of prompt is, are in `results/flashinfer-backends/20261223-mixed/`.
+`bench/trace/mixed_routing.py` recorded the routing and picked the batches.
+
 These times differ a little from the result table above, because that one uses the FlashInfer 0.7.8 release.
 
 ## Server runs

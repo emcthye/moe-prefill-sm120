@@ -8,8 +8,9 @@ Backends:
   specialized   FlashInfer's specialized kernels. Needs a FlashInfer checkout that has bf16_prefill_sm120_qwen4
   cutlass, cutile, cudnn_frost, cudnn   the general BF16 backends, in any recent FlashInfer
 Needs FlashInfer from source: env/setup_flashinfer_source.sh.  All backends, six runs: scripts/flashinfer_backends.sh
+--mixed times the batches of bench/op/qwen4_moe_prefill/shapes-mixed.json instead: mixed prompts and even routing.
 
-Usage: bench/flashinfer_backends.py <backend> [--shapes 0,1,...] [--out <file.jsonl>]
+Usage: bench/flashinfer_backends.py <backend> [--mixed] [--shapes 0,1,...] [--out <file.jsonl>]
        bench/flashinfer_backends.py --summarize <dir>      (the table, from the .jsonl files in <dir>)
 """
 import argparse
@@ -58,7 +59,7 @@ def make_layer(F, name, w, w2):
     return layer, pack
 
 
-def run(name, shape_ids, reps, out):
+def run(name, shape_file, shape_ids, reps, out):
     import torch
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import common as mb
@@ -71,7 +72,7 @@ def run(name, shape_ids, reps, out):
                  "scripts/flashinfer_backends.sh), or install a checkout that has it")
     mb.REPS = reps
     inp_mod, ref = mb.load(mb.OP / "input.py", "op_input"), mb.load(mb.OP / "reference.py", "op_reference").Model()
-    shapes = json.loads((mb.OP / "shapes.json").read_text())
+    shapes = json.loads((mb.OP / shape_file).read_text())
     ver = versions()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("")
@@ -121,7 +122,7 @@ def summarize(folder):
         if "specialized" in mean and others:
             best = min(others, key=others.get)
             gain = f"{others[best] / mean['specialized']:.2f}x ({best})"
-        label = f"{r['n']:,}" + (", skewed" if r["sample"] == "skewed" else "")
+        label = f"{r['n']:,}" + ("" if r["sample"] == "median" else ", " + r["sample"])
         print(f"| {label} | {r['distinct_experts']} | {r['hottest_expert_rows']:,} | "
               + " | ".join(f"{mean[n]:,.1f}" if n in mean else "-" for n in names) + f" | {gain} |")
     print("\nus per call; mean over runs of each run's median. Runs, largest gap between runs (max - min, % of the mean) "
@@ -143,6 +144,7 @@ def summarize(folder):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("backend", nargs="?", choices=list(CONFIGS))
+    ap.add_argument("--mixed", action="store_true")
     ap.add_argument("--shapes", default=None)
     ap.add_argument("--reps", type=int, default=50)
     ap.add_argument("--out", type=Path, default=None)
@@ -153,7 +155,7 @@ def main():
     if not a.backend:
         ap.error("give a backend, or --summarize DIR")
     out = a.out or Path(__file__).resolve().parents[1] / "out" / "bench" / f"flashinfer-{a.backend}.jsonl"
-    run(a.backend, a.shapes.split(",") if a.shapes else None, a.reps, out)
+    run(a.backend, "shapes-mixed.json" if a.mixed else "shapes.json", a.shapes.split(",") if a.shapes else None, a.reps, out)
 
 
 if __name__ == "__main__":

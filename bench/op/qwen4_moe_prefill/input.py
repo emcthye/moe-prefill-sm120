@@ -8,6 +8,7 @@ LongBench-v2 prompts: C consecutive tokens of one prompt at one layer, plus D de
 layer (7646 = 7616 + 30, config P's prefill step). bench/trace/select_prefill_samples.py picked the samples and wrote
 routing.npz next to this file (key "<sample>_<n>": "median" = median distinct-expert count, "skewed" = the 90th
 percentile of the hottest-expert row count).
+routing-mixed.npz holds other batches (shapes-mixed.json): mixed prompts and even routing, from bench/trace/mixed_routing.py.
 
 Weights, activations and routing weights are synthetic, as for qwen4_moe_decode (their values do not change how many
 bytes a kernel moves; they set realistic magnitudes for the correctness check):
@@ -25,11 +26,12 @@ import torch
 E, TOPK, H, I = 256, 8, 2048, 512
 W_STD = 0.027
 ROUTING_FILE = Path(__file__).resolve().parent / "routing.npz"
+MIXED_FILE = ROUTING_FILE.with_name("routing-mixed.npz")  # shapes-mixed.json, from bench/trace/mixed_routing.py
 
 
 def routing(n: int, sample: str = "median") -> torch.Tensor:
-    z = np.load(ROUTING_FILE)
     key = f"{sample}_{n}"
+    z = np.load(ROUTING_FILE if sample in ("median", "skewed") else MIXED_FILE)
     if key not in z.files:
         raise ValueError(f"no traced routing {key}; have {sorted(z.files)}")
     return torch.from_numpy(z[key].astype(np.int32))
