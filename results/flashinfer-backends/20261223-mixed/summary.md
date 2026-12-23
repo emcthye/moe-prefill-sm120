@@ -1,6 +1,6 @@
 # FlashInfer's BF16 MoE backends on mixed prompts and even routing
 
-This run checks whether the result in `../20261223/` depends on its routing, which was recorded from 8 long documents with one document per batch.
+This run checks whether the result in `../20261223/` depends on its routing, which was recorded from 8 long documents, with all but at most 30 tokens of a batch from one document.
 
 - **GPU:** RTX PRO 6000 Blackwell Server Edition, SM clock locked at 2,250 MHz, 600 W power limit, driver 620.85.02
 - **FlashInfer:** built from source at `2a56e6ea1`, plus the specialized kernel `bf16_prefill_sm120_qwen4`
