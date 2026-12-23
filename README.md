@@ -124,6 +124,7 @@ env/setup.sh && . env/activate.sh
 | Race check (must print `PASS`) | `python bench/race_check.py kernels/cute_dsl/K14c_prefill_given_layout.py` |
 | Result table above (every baseline + every step, 6 runs each) | `ROUNDS=6 scripts/final_bench.sh <gpu>` |
 | Default-clock row | `SM_MHZ=default SHAPES=2 scripts/final_bench.sh <gpu> <out_dir>` |
+| The kernel inside FlashInfer against FlashInfer's other backends, 6 runs each (see "FlashInfer backends" below) | `scripts/flashinfer_backends.sh <gpu>` |
 | One step's gain against its seed (gate, bitwise, ABBA) | `scripts/abba.sh kernels/cute_dsl/K12a_prefill_fc2_256_threads.py kernels/cute_dsl/K14a_prefill_skip_padding_rows.py <gpu>` |
 | Nsight Compute for one call | `tools/ncu.sh --nvtx --nvtx-include "moe/" --set full -o profiles/K14c/s2 python bench/profile_target.py file:kernels/cute_dsl/K14c_prefill_given_layout.py 2` |
 | Microbenchmarks behind the ceilings | `microbench/run.sh <gpu> 2250` |
@@ -137,6 +138,34 @@ Another card of the same model can be a few percent off in absolute time, so com
 and floors), `results/e2e/`, `results/correctness/`, `results/study/` (baseline studies: tactic sweeps, routing
 statistics). Nsight Compute reports for every kept step at shapes 2 and 4 (38 `.ncu-rep` files, 1.3 GB; host name and IP
 fields blanked) are assets of the [v1.0 release](https://github.com/emcthye/moe-prefill-sm120/releases/tag/v1.0).
+
+## FlashInfer backends
+
+`bench/flashinfer_backends.py` times FlashInfer's BF16 MoE backends through its unified `MoELayer`, on the same inputs and
+with the same timing method as the result table. It needs FlashInfer built from source, in its own environment:
+
+```bash
+git clone https://github.com/flashinfer-ai/flashinfer
+git -C flashinfer checkout 2a56e6ea1            # the commit the numbers were measured on
+env/setup_flashinfer_source.sh flashinfer       # builds .venv-flashinfer
+BACKENDS="cutlass cutile cudnn_frost cudnn" scripts/flashinfer_backends.sh <gpu>
+```
+
+The fifth backend, `specialized`, is this repo's kernel written as a FlashInfer specialized kernel
+(`bf16_prefill_sm120_qwen4`). It is not in the commit above. With a FlashInfer checkout that has it, leave out `BACKENDS` and
+all five are timed.
+
+The first run compiles every kernel, so it takes longer; compiling is never part of a timing. The script prints the table at
+the end. The raw runs and the table are in `results/flashinfer-backends/20261223/`. To print the table from them, without a GPU:
+
+```bash
+python3 bench/flashinfer_backends.py --summarize results/flashinfer-backends/20261223
+```
+
+On the RTX PRO 6000 Blackwell Server Edition, `specialized` takes 1,394 µs at 7,646 tokens and is 1.17× to 1.49× faster than the fastest of the
+other four, depending on the batch. The six runs of one backend differ by up to 3.3%.
+
+These times differ a little from the result table above, because that one uses the FlashInfer 0.7.8 release.
 
 ## Server runs
 
@@ -164,16 +193,17 @@ single-user 126K-token prompts per run.
 
 ```
 kernels/cute_dsl/   one file per step (K0 ... K14c), side steps, K14a and K14c each in place and repacked
-bench/              prefill_bench.py (timing), check_prefill.py + gate.py (correctness), race_check.py, common.py, run.sh,
+bench/              prefill_bench.py (timing), flashinfer_backends.py (FlashInfer's backends), check_prefill.py + gate.py (correctness), race_check.py, common.py, run.sh,
                     profile_target.py, op/qwen4_moe_prefill/ (the operator: reference, inputs, routing, tolerances),
                     configs/ (tuned Triton tiles), study/, trace/ (how the routing was captured), e2e/
-scripts/            final_bench.sh, abba.sh, e2e_repeat.sh, summaries, bitwise_vs.py, dram_timeline.sh,
+scripts/            final_bench.sh, flashinfer_backends.sh, abba.sh, e2e_repeat.sh, summaries, bitwise_vs.py, dram_timeline.sh,
                     make_figures.py (figures/ from final-K14c-20261222 and ladder-20261222)
 figures/            the write-up's figures, SVG + 2x PNG
 microbench/         sm_120 microbenchmarks (DRAM, L2, smem, mma, async copy, launch)
 tools/              clocks.sh, ncu.sh, ncu_step.py, ncu_summary.py, sass_dump.sh, sanitize.sh, devinfo.py
 results/            raw JSONL behind every number
-env/                requirements.txt, setup.sh, activate.sh, versions.md
+env/                requirements.txt, setup.sh, activate.sh, versions.md; requirements-flashinfer-source.txt and
+                    setup_flashinfer_source.sh for FlashInfer built from source
 ```
 
 ## License

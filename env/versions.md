@@ -15,6 +15,7 @@ builds `.venv` from it.
 | PyTorch / Triton | 2.14.0+cu132 / 3.8.0 |
 | CuTe DSL | nvidia-cutlass-dsl 4.8.0, cuda-python 13.4.4 |
 | FlashInfer | flashinfer-python 0.7.8 (+ jit-cache 0.7.8+cu130 with sm120f, cudnn-frontend 1.35.1) for the headline timings; 0.7.6 (+ jit-cache 0.7.6+cu130) for `results/e2e/`, `results/prefill/stock-flashinfer-0.7.6-20261222/`, the profiles of the baselines and the baseline timings dated before 20261222 |
+| FlashInfer from source | `results/flashinfer-backends/`: commit `2a56e6ea1` with the packages in `env/requirements-flashinfer-source.txt` (cudnn-frontend 1.35.1, cuDNN 9.24.0.43, cuda-tile 1.8.1), driver 620.85.02 |
 | SonicMoE / QuACK | sonic-moe 0.1.2.post1 (own folder) / quack-kernels 0.6.5 |
 | vLLM | 0.1.dev26393+gf247de72b |
 
