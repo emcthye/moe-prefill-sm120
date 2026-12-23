@@ -152,8 +152,15 @@ BACKENDS="cutlass cutile cudnn_frost cudnn" scripts/flashinfer_backends.sh <gpu>
 ```
 
 The fifth backend, `specialized`, is this repo's kernel written as a FlashInfer specialized kernel
-(`bf16_prefill_sm120_qwen4`). It is not in the commit above. With a FlashInfer checkout that has it, leave out `BACKENDS` and
-all five are timed.
+(`bf16_prefill_sm120_qwen4`). It is proposed in [flashinfer-ai/flashinfer#11232](https://github.com/flashinfer-ai/flashinfer/pull/11232)
+and is not in the commit above. To time all five, switch to the pull request's branch, which adds only the kernel and its
+tests to that commit, and leave out `BACKENDS`:
+
+```bash
+git -C flashinfer fetch https://github.com/emcthye/flashinfer specialized/bf16-prefill-sm120
+git -C flashinfer checkout ab46d8b71            # the kernel on top of 2a56e6ea1
+scripts/flashinfer_backends.sh <gpu>
+```
 
 The first run compiles every kernel, so it takes longer; compiling is never part of a timing. The script prints the table at
 the end. The raw runs and the table are in `results/flashinfer-backends/20261223/`. To print the table from them, without a GPU:
