@@ -3,7 +3,7 @@
 <rect width="1200" height="675" fill="#ffffff"/>
 <text x="40.0" y="46.0" font-size="22" fill="#191919" text-anchor="start" font-weight="600" >Roofline, RTX PRO 6000 Blackwell Server Edition at 2,250 MHz</text>
 <text x="40.0" y="74.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400" >Peaks measured on this card: 431.9 TFLOP/s dense BF16 mma.sync, 1,470 GB/s mixed DRAM read+write. Ridge at 294 FLOP per byte.</text>
-<text x="40.0" y="655.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" >Points: one MoE layer at 7,646 tokens, useful FLOPs (384.8 G) ÷ median time, placed at the layer&apos;s floor intensity (384.8 GFLOP ÷ 1.56 GB). Source: final-20261219/.</text>
+<text x="40.0" y="655.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400" >Points: one MoE layer at 7,646 tokens, useful FLOPs (384.8 G) ÷ median time, placed at the layer&apos;s floor intensity (384.8 GFLOP ÷ 1.56 GB). Source: final-K14c-20261222/.</text>
 <line x1="110.0" y1="585.0" x2="1140.0" y2="585.0" stroke="#c2c2c2" stroke-width="1"/>
 <text x="100.0" y="589.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400" font-variant-numeric="tabular-nums">0</text>
 <line x1="110.0" y1="492.0" x2="1140.0" y2="492.0" stroke="#e7e7e7" stroke-width="1"/>
@@ -34,12 +34,12 @@
 <text x="518.7" y="547.8" font-size="12" fill="#666666" text-anchor="end" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">FC2 242</text>
 <text x="570.9" y="547.8" font-size="12" fill="#666666" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">FC1 266</text>
 <text x="620.4" y="510.6" font-size="12" fill="#666666" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ridge 294</text>
-<circle cx="533.6" cy="425.6" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="547.6" y="437.6" font-size="13" fill="#191919" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Stock (FlashInfer CUTLASS) 171 TFLOP/s</text>
-<circle cx="533.6" cy="410.1" r="6" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
-<text x="547.6" y="406.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Tuned Triton 188 TFLOP/s</text>
-<circle cx="533.6" cy="322.2" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="547.6" y="327.2" font-size="13" fill="#191919" text-anchor="start" font-weight="600"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">K14a 283 TFLOP/s, 78% of the roof at this intensity</text>
+<circle cx="533.6" cy="425.9" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="547.6" y="437.9" font-size="13" fill="#191919" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Stock (FlashInfer CUTLASS) 171 TFLOP/s</text>
+<circle cx="533.6" cy="411.0" r="6" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="547.6" y="407.0" font-size="13" fill="#191919" text-anchor="start" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Tuned Triton 187 TFLOP/s</text>
+<circle cx="533.6" cy="327.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="547.6" y="332.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">K14c 277 TFLOP/s, 76% of the roof at this intensity</text>
 <circle cx="533.6" cy="247.6" r="4" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
 <text x="523.6" y="251.6" font-size="12" fill="#666666" text-anchor="end" font-weight="400"  stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">roof at 247 FLOP/B: 363</text>
 </svg>

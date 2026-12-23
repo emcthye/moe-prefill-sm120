@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run a command under compute-sanitizer's four tools (memcheck, racecheck, synccheck, initcheck), one after another.
-# Usage: tools/sanitize.sh <command ...>   e.g. tools/sanitize.sh python bench/check_candidate.py kernels/x.py --quick
+# Usage: tools/sanitize.sh <command ...>   e.g. tools/sanitize.sh python bench/check_prefill.py <kernel.py> --quick
 # Output: $SANITIZE_OUT/<tool>.log (default out/sanitize); exit code 0 only if every tool reports 0 errors.
 set -uo pipefail
 cd "$(dirname "$0")/.."

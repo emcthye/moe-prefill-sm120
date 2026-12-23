@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Draw the write-up's three figures as SVG from the final clean bench (no plotting library needed).
+"""Draw the write-up's three figures as SVG from the final benches (no plotting library needed).
 
   fig1-shapes.svg    us per MoE layer call at the five benchmark chunks: stock, best other FlashInfer backend,
-                     tuned Triton, K14a (median of rounds, p10-p90 whiskers over rounds), rung-3 byte floor
+                     tuned Triton, K14c (mean of the runs' medians, p10-p90 whiskers over runs), rung-3 byte floor
   fig2-roofline.svg  roofline of the card (431.9 TFLOP/s mma.sync, 1,470 GB/s mixed DRAM) with FC1 / FC2
                      intensities at 7,646 tokens and each implementation's useful TFLOP/s at the layer's intensity
-  fig3-ladder.svg    us at 7,646 tokens for every milestone K0 -> K14a, with stock, tuned Triton and the floor
+  fig3-ladder.svg    us at 7,646 tokens for every milestone K0 -> K14c, with stock, tuned Triton and the floor
 
-Usage: scripts/make_figures.py [results/prefill/final-20261219] [figures]
+Figures 1 and 2 use final-K14c-20261222. Figure 3 takes K0 to the repacked K14a from ladder-20261222, and the rest
+from final-K14c-20261222. Both folders were measured on the same GPU on the same day.
+
+Usage: scripts/make_figures.py [results/prefill/final-K14c-20261222] [figures]
 PNG for sharing: rsvg-convert -z 2 figures/fig1-shapes.svg -o figures/fig1-shapes.png
 """
 import glob
@@ -18,33 +21,35 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "prefill" / "final-20261219"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "prefill" / "final-K14c-20261222"
+STEPS = ROOT / "results" / "prefill" / "ladder-20261222"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "figures"
 
 # Light-mode chart tokens (static images: one mode). Categorical order validated adjacent-pairs (CVD dE >= 8,
 # normal-vision dE >= 15); orange and aqua are under 3:1 on white, so every series also has a legend entry or label.
 SURF, INK, INK2, GRID, AXIS = "#ffffff", "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-C_STOCK, C_FI, C_TRITON, C_K14A = "#f47230", "#6a4ce2", "#00b894", "#257de0"
+C_STOCK, C_FI, C_TRITON, C_K14C = "#f47230", "#6a4ce2", "#00b894", "#257de0"
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 W, H = 1200, 675
 GPU = "RTX PRO 6000 Blackwell Server Edition"
-METHOD = "CUDA-graph replay, L2 flushed before each, SM clock locked at 2,250 MHz"
 
 SHAPES = "01234"
 SHAPE_LABEL = ["2,048 tokens", "4,096 tokens", "7,646 tokens", "8,192 tokens", "7,646 tokens, skewed"]
-K14A = "K14a_prefill_skip_padding_rows"
+K14C = "K14c_prefill_given_layout"
+K14A_REPACKED = "K14a_prefill_skip_padding_rows"
+K14A = "K14a_prefill_given_layout"
 FI_NAMES = {"fi_cutile": "cuTile", "fi_cutile_tuned": "cuTile", "fi_frost": "Frost", "fi_frost_tuned": "Frost",
             "fi_cutlass": "CUTLASS layer", "fi_cutlass_tuned": "CUTLASS layer", "flashinfer_autotuned": "CUTLASS autotuned"}
 MILESTONES = ["K0_prefill_plain", "K1_prefill_stages3", "K2_prefill_8warps", "K3a_prefill_two_class_tiles",
               "K4a_prefill_last_arriver_sum", "K5a_prefill_packed_slot_stores", "K6a_prefill_fc1_mbarrier",
               "K7b_prefill_parallel_route", "K8a_prefill_fc2_mbarrier", "K9b_prefill_fc1_fc2_overlap",
-              "K10a_prefill_weight_repack", "K12a_prefill_fc2_256_threads", K14A]
+              "K10a_prefill_weight_repack", "K12a_prefill_fc2_256_threads", K14A_REPACKED, K14A, K14C]
 PEAK_TFLOPS, DRAM_GBPS = 431.9, 1470.0
 
 
-def load():
+def read(folder):
     d = {}
-    for f in glob.glob(str(SRC / "r*-*.jsonl")):
+    for f in glob.glob(str(folder / "r*-*.jsonl")):
         for line in open(f):
             r = json.loads(line)
             n = os.path.basename(r["impl"][5:])[:-3] if r["impl"].startswith("file:") else r["impl"]
@@ -53,7 +58,7 @@ def load():
 
 
 def med(d, n, s):
-    return st.median(x["us_median"] for x in d[(n, s)])
+    return st.mean(x["us_median"] for x in d[(n, s)])
 
 
 def fmt(v):
@@ -122,8 +127,8 @@ def y_axis(svg, x0, x1, ytop, ybase, vmax, step, label, fmt_tick=fmt):
 
 def fig1(d):
     svg = Svg(f"One MoE layer call, Qwen4-35B-A3B prefill, {GPU}",
-              f"BF16, 256 experts, top-8, real routing. Median of 50 replays x 2 rounds; whiskers p10–p90. {METHOD}.",
-              f"Source: {SRC.name}/ (scripts/final_bench.sh). Lower is better.")
+              f"BF16, 256 experts, top-8, real routing. Mean of 6 runs, each the median of 50 timed replays. Whiskers: p10–p90. SM clock locked at 2,250 MHz.",
+              f"Source: {SRC.name}/. Lower is better.")
     x0, x1, ytop, ybase = 110, W - 40, 150, H - 128
     vmax = 2500
     y = lambda v: ybase - (ybase - ytop) * v / vmax
@@ -131,13 +136,13 @@ def fig1(d):
     lx = svg.swatch(x0, 112, C_STOCK, "FlashInfer CUTLASS (stock, vLLM default)")
     lx = svg.swatch(lx, 112, C_FI, "Best other FlashInfer backend")
     lx = svg.swatch(lx, 112, C_TRITON, "vLLM Triton, tuned tiles")
-    lx = svg.swatch(lx, 112, C_K14A, "K14a (this work)")
+    lx = svg.swatch(lx, 112, C_K14C, "K14c (this work)")
     svg.swatch(lx, 112, None, "Byte floor", dashed=True)
     gw = (x1 - x0) / 5
     bw, gap = 24, 2
     for i, s in enumerate(SHAPES):
         fi = min((med(d, n, s), n) for n in FI_NAMES if (n, s) in d)[1]
-        series = [("flashinfer_vllm", C_STOCK), (fi, C_FI), ("vllm_triton_tuned", C_TRITON), (K14A, C_K14A)]
+        series = [("flashinfer_vllm", C_STOCK), (fi, C_FI), ("vllm_triton_tuned", C_TRITON), (K14C, C_K14C)]
         cx = x0 + gw * (i + 0.5)
         left = cx - (4 * bw + 3 * gap) / 2
         for j, (n, c) in enumerate(series):
@@ -150,9 +155,9 @@ def fig1(d):
             svg.line(bx + bw / 2 - 4, y(p10), bx + bw / 2 + 4, y(p10), INK, 1)
         fl = d[("flashinfer_vllm", s)][0]["floor_rung3_us"]
         svg.line(left - 12, y(fl), left + 4 * bw + 3 * gap + 12, y(fl), INK2, 1.5, "6 4")
-        sp = med(d, "flashinfer_vllm", s) / med(d, K14A, s)
+        sp = med(d, "flashinfer_vllm", s) / med(d, K14C, s)
         svg.text(cx, ybase + 24, SHAPE_LABEL[i], 13, INK, "middle")
-        svg.text(cx, ybase + 44, f"K14a {sp:.2f}× faster than stock", 14, INK, "middle", 600)
+        svg.text(cx, ybase + 44, f"K14c {sp:.2f}× faster than stock", 14, INK, "middle", 600)
         svg.text(cx, ybase + 62, f"best other FlashInfer: {FI_NAMES[fi]}", 12, INK2, "middle")
     svg.save("fig1-shapes.svg")
 
@@ -196,11 +201,11 @@ def fig2(d):
     # measured points at the layer's intensity
     roof_at = DRAM_GBPS * ai / 1e3
     pts = [("flashinfer_vllm", C_STOCK, "Stock (FlashInfer CUTLASS)"), ("vllm_triton_tuned", C_TRITON, "Tuned Triton"),
-           (K14A, C_K14A, "K14a")]
+           (K14C, C_K14C, "K14c")]
     for n, c, name in pts:
         tf = (f1 + f2) / (med(d, n, "2") * 1e-6) / 1e12
         svg.add(f'<circle cx="{X(ai):.1f}" cy="{Y(tf):.1f}" r="6" fill="{c}" stroke="{SURF}" stroke-width="2"/>')
-        big = n == K14A
+        big = n == K14C
         lab = f"{name} {tf:.0f} TFLOP/s" + (f", {100 * tf / roof_at:.0f}% of the roof at this intensity" if big else "")
         dy = {"vllm_triton_tuned": -4, "flashinfer_vllm": 12}.get(n, 5)
         svg.text(X(ai) + 14, Y(tf) + dy, lab, 13, INK, weight=600 if big else 400, halo=True)
@@ -213,8 +218,9 @@ def fig3(d):
     stock, trit = med(d, "flashinfer_vllm", "2"), med(d, "vllm_triton_tuned", "2")
     fl = d[("flashinfer_vllm", "2")][0]["floor_rung3_us"]
     svg = Svg(f"The kernel ladder at 7,646 tokens, {GPU}",
-              f"Each milestone changes one lever. Median of 50 replays x 2 rounds; whiskers p10–p90. {METHOD}.",
-              f"Source: {SRC.name}/ (every milestone re-timed in one session). Lower is better.")
+              f"Each milestone changes one lever. Mean of 6 runs, each the median of 50 timed replays. Whiskers: p10–p90. SM clock locked at 2,250 MHz.",
+              f"Every K11 and K13 candidate failed. K10a, K12a and the first K14a use a repacked copy of the weights. "
+              f"Source: {STEPS.name}/, {SRC.name}/.")
     x0, x1, ytop, ybase = 110, W - 190, 110, H - 90
     vmax = 2600
     y = lambda v: ybase - (ybase - ytop) * v / vmax
@@ -226,21 +232,21 @@ def fig3(d):
     for i, n in enumerate(MILESTONES):
         v = med(d, n, "2")
         cx = x0 + gw * (i + 0.5)
-        svg.bar(cx - 12, 24, y(v), ybase, C_K14A)
+        svg.bar(cx - 12, 24, y(v), ybase, C_K14C)
         p10, p90 = min(x["us_p10"] for x in d[(n, "2")]), max(x["us_p90"] for x in d[(n, "2")])
         svg.line(cx, y(p90), cx, y(p10), INK, 1)
         svg.line(cx - 4, y(p90), cx + 4, y(p90), INK, 1)
         svg.line(cx - 4, y(p10), cx + 4, y(p10), INK, 1)
-        svg.text(cx, ybase + 22, n.split("_")[0], 13, INK, "middle")
-        if i in (0, len(MILESTONES) - 1):
+        svg.text(cx, ybase + 22, n.split("_")[0], 13, INK, "middle", 600 if n == K14C else 400)
+        if n in (K14A_REPACKED, K14A, K14C):
+            svg.text(cx, ybase + 38, "repacked" if n == K14A_REPACKED else "in place", 12, INK2, "middle")
+        if n in (MILESTONES[0], K14C):
             svg.text(cx, y(max(v, p90)) - 10, fmt(v), 13, INK, "middle", 600)
-    svg.text((x0 + x1) / 2, ybase + 46, "Kept kernel at each step (every K11 and K13 candidate failed and was not kept)",
-             13, INK2, "middle")
     svg.save("fig3-ladder.svg")
 
 
 if __name__ == "__main__":
-    data = load()
+    data = read(SRC)
     fig1(data)
     fig2(data)
-    fig3(data)
+    fig3({**read(STEPS), **data})

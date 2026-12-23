@@ -2,14 +2,17 @@
 """Shared harness pieces: module loading, the vLLM Triton baselines, the correctness controls, error metrics and the
 CUDA-graph timer. bench/prefill_bench.py, bench/check_prefill.py and bench/profile_target.py import this.
 
-Timing (time_graph): the call is captured in a CUDA graph and replayed REPS times. Before every replay a read-only pass
+Timing (time_graph): the call is captured in a CUDA graph, replayed for WARMUP_S seconds to let the GPU settle, and then
+replayed REPS times with timing. Before every timed replay a read-only pass
 over FLUSH_MIB of memory evicts the weights from L2 (a read flush leaves clean lines, so the timed kernel pays no
 write-back), as happens in serving where 39 other layers run in between. CUDA events around each replay give the
 time; the flush is outside the events. Reported: median, p10, p90 in us. Run under bench/run.sh (locks the SM clock).
 """
 import importlib.util
 import json
+import os
 import statistics
+import time
 from pathlib import Path
 
 import torch
@@ -19,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OP = ROOT / "bench" / "op" / "qwen4_moe_prefill"
 FLUSH_MIB = 512
 REPS = 100
+WARMUP_S = float(os.environ.get("WARMUP_S", 3))  # seconds of replays before the timed ones
 
 
 def load(path: Path, name: str):
@@ -111,8 +115,12 @@ def time_graph(call):
     with torch.cuda.graph(g):
         call()
     ev = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(REPS)]
-    for _ in range(5):
-        g.replay()
+    # The first replays can run up to 5% slower than the steady state (K14c: 1,438 us, then 1,380 us).
+    t_end = time.perf_counter() + WARMUP_S
+    while time.perf_counter() < t_end:
+        for _ in range(50):
+            g.replay()
+        torch.cuda.synchronize()
     for a, b in ev:
         flush.sum(dtype=torch.int32)  # read-only L2 eviction, outside the timed window
         a.record()

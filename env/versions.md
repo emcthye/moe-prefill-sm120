@@ -7,14 +7,14 @@ builds `.venv` from it.
 |---|---|
 | GPU | NVIDIA RTX PRO 6000 Blackwell Server Edition: sm_120, 188 SMs, 128 MiB L2, 96 GB GDDR7, 600 W limit |
 | Clocks | SM clock locked at 2,250 MHz for kernel timing (`bench/run.sh`; max boost 2,430 MHz); persistence mode on |
-| Driver | 595.112.07 |
+| Driver | 620.85.02 on the card behind the headline numbers (`results/prefill/final-K14c-20261222/`, `ladder-20261222/`, `default-clock-20261222/`, `K14c-20261222/`, `results/flashinfer-tool/20261222/`, `results/e2e/k14csession-*`); 595.112.07 on the card used for everything else |
 | CUDA Toolkit | 13.2 (nvcc V13.2.86) |
 | Nsight Compute / Systems | 2026.1.1 / 2025.6.3 |
 | OS | Ubuntu 26.04.1, Linux 7.0.0-44 |
 | Python | 3.14 |
 | PyTorch / Triton | 2.14.0+cu132 / 3.8.0 |
 | CuTe DSL | nvidia-cutlass-dsl 4.8.0, cuda-python 13.4.4 |
-| FlashInfer | flashinfer-python 0.7.6 (+ jit-cache 0.7.6+cu130 with sm120f) |
+| FlashInfer | flashinfer-python 0.7.8 (+ jit-cache 0.7.8+cu130 with sm120f, cudnn-frontend 1.35.1) for the headline timings; 0.7.6 (+ jit-cache 0.7.6+cu130) for `results/e2e/`, `results/prefill/stock-flashinfer-0.7.6-20261222/`, the profiles of the baselines and the baseline timings dated before 20261222 |
 | SonicMoE / QuACK | sonic-moe 0.1.2.post1 (own folder) / quack-kernels 0.6.5 |
 | vLLM | 0.1.dev26393+gf247de72b |
 

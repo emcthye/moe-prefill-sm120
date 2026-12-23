@@ -16,7 +16,8 @@ BASELINES="flashinfer_vllm flashinfer_autotuned vllm_triton vllm_triton_tuned fi
 MILESTONES=""
 for k in K0_prefill_plain K1_prefill_stages3 K2_prefill_8warps K3a_prefill_two_class_tiles K4a_prefill_last_arriver_sum \
          K5a_prefill_packed_slot_stores K6a_prefill_fc1_mbarrier K7b_prefill_parallel_route K8a_prefill_fc2_mbarrier \
-         K9b_prefill_fc1_fc2_overlap K10a_prefill_weight_repack K12a_prefill_fc2_256_threads K14a_prefill_skip_padding_rows; do
+         K9b_prefill_fc1_fc2_overlap K10a_prefill_weight_repack K12a_prefill_fc2_256_threads K14a_prefill_skip_padding_rows \
+         K14c_prefill_given_layout; do
   MILESTONES="$MILESTONES file:kernels/cute_dsl/$k.py"
 done
 L=$(echo ${IMPLS:-$BASELINES $MILESTONES})

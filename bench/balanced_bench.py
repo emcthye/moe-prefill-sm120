@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Time MoE prefill implementations on FlashInfer's own benchmark inputs, for comparison with
-benchmarks/flashinfer_benchmark.py --routine unified_moe (FlashInfer v0.7.6, routines/unified_moe.py _canonical_inputs):
+benchmarks/flashinfer_benchmark.py --routine unified_moe (FlashInfer v0.7.8, routines/unified_moe.py _canonical_inputs):
 
   routing   round-robin, topk_ids = arange(n * 8).reshape(n, 8) % 256: every expert gets exactly n * 8 / 256 rows
   x         randn(n, 2048), bf16

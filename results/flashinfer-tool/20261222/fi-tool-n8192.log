@@ -1,0 +1,18 @@
+Ignoring incompatible flashinfer-cubin package (cubins will be downloaded on demand to ~/fi-078/cache/.cache/flashinfer/cubins): flashinfer-cubin version (0.7.6) does not match flashinfer version (0.7.8). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Ignoring invalid flashinfer jit-cache provider sm100a: No module named 'flashinfer_jit_cache.providers.sm100a'
+Ignoring invalid flashinfer jit-cache provider sm103a: No module named 'flashinfer_jit_cache.providers.sm103a'
+Ignoring invalid flashinfer jit-cache provider sm90a: No module named 'flashinfer_jit_cache.providers.sm90a'
+Ignoring invalid flashinfer jit-cache provider sm89: No module named 'flashinfer_jit_cache.providers.sm89'
+Ignoring invalid flashinfer jit-cache provider sm80: No module named 'flashinfer_jit_cache.providers.sm80'
+~/fi-078/site/flashinfer/testing/utils.py:1680: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+[INFO] args = Namespace(routine='unified_moe', no_cuda_graph=False, use_cupti=False, use_cuda_events=False, refcheck=False, allow_output_mismatch=False, random_seed=42, verbose=2, output_path='~/fi-prefill-out/consist-warm/tool/tool.csv', num_iters=30, dry_run_iters=5, autotune_cache=None, case_tag=None, generate_repro_command=False, repro_command='', enable_pdl=False, num_tokens=8192, hidden_size=2048, num_experts=256, top_k=8, input_dtype='bfloat16', intermediate_size=512, backends=['cutlass', 'cutile', 'cudnn_frost'], quant_variant='bf16', activation_type=ActivationType.Swiglu, swiglu_limit=None, routed_scaling_factor=1.0, capture_telemetry=False, autotune=False)
+[INFO] Running unified_moe
+[INFO] FlashInfer version: 0.7.8
+[VVERBOSE] gpu_name = 'NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition'
+[VVERBOSE] num_active_experts = 256
+[PERF] cutlass        :: median time 2.869 ms; std 0.001 ms; achieved tflops 143.727 TFLOPs/sec; achieved tb_per_sec 0.585 TB/sec
+[VVERBOSE] num_active_experts = 256
+[PERF] cutile         :: median time 2.325 ms; std 0.004 ms; achieved tflops 177.313 TFLOPs/sec; achieved tb_per_sec 0.721 TB/sec
+[VVERBOSE] num_active_experts = 256
+[PERF] cudnn_frost    :: median time 1.995 ms; std 0.001 ms; achieved tflops 206.699 TFLOPs/sec; achieved tb_per_sec 0.841 TB/sec

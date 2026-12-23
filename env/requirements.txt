@@ -1,4 +1,4 @@
-# Pinned to the stack every number in results/ was measured on (env/versions.md). Installed by env/setup.sh.
+# Pinned to the stack the result table was measured on. The server runs used flashinfer-python 0.7.6 (env/versions.md). Installed by env/setup.sh.
 --extra-index-url https://download.pytorch.org/whl/cu132
 --extra-index-url https://flashinfer.ai/whl/cu130
 torch==2.14.0+cu132
@@ -10,7 +10,7 @@ nvidia-cutlass-dsl-libs-base==4.8.0
 nvidia-cutlass-dsl-libs-core==4.8.0
 nvidia-cutlass-dsl-libs-cu13==4.8.0
 quack-kernels==0.6.5
-flashinfer-python==0.7.6
-flashinfer-cubin==0.7.6
-flashinfer-jit-cache==0.7.6+cu130
+nvidia-cudnn-frontend==1.35.1
+flashinfer-python==0.7.8
+flashinfer-jit-cache==0.7.8+cu130
 pytest

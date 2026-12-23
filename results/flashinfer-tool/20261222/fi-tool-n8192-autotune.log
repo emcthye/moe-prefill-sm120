@@ -1,0 +1,41 @@
+Ignoring incompatible flashinfer-cubin package (cubins will be downloaded on demand to ~/fi-078/cache/.cache/flashinfer/cubins): flashinfer-cubin version (0.7.6) does not match flashinfer version (0.7.8). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Ignoring invalid flashinfer jit-cache provider sm100a: No module named 'flashinfer_jit_cache.providers.sm100a'
+Ignoring invalid flashinfer jit-cache provider sm103a: No module named 'flashinfer_jit_cache.providers.sm103a'
+Ignoring invalid flashinfer jit-cache provider sm90a: No module named 'flashinfer_jit_cache.providers.sm90a'
+Ignoring invalid flashinfer jit-cache provider sm89: No module named 'flashinfer_jit_cache.providers.sm89'
+Ignoring invalid flashinfer jit-cache provider sm80: No module named 'flashinfer_jit_cache.providers.sm80'
+2026-12-22 19:57:34,791 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[INFO] args = Namespace(routine='unified_moe', no_cuda_graph=False, use_cupti=False, use_cuda_events=False, refcheck=False, allow_output_mismatch=False, random_seed=42, verbose=2, output_path='~/fi-prefill-out/consist-warm/tool/tool.csv', num_iters=30, dry_run_iters=5, autotune_cache=None, case_tag=None, generate_repro_command=False, repro_command='', enable_pdl=False, num_tokens=8192, hidden_size=2048, num_experts=256, top_k=8, input_dtype='bfloat16', intermediate_size=512, backends=['cutlass', 'cutile', 'cudnn_frost'], quant_variant='bf16', activation_type=ActivationType.Swiglu, swiglu_limit=None, routed_scaling_factor=1.0, capture_telemetry=False, autotune=True)
+[INFO] Running unified_moe
+[INFO] FlashInfer version: 0.7.8
+[VVERBOSE] gpu_name = 'NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition'
+
+[AutoTuner]: Tuning moe_cutlass_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]2026-12-22 19:57:34,857 - INFO - core.py:638 - flashinfer.jit: Building JIT module trtllm_utils; this can take several minutes on first use.
+2026-12-22 19:57:34,892 - INFO - autotuner.py:3860 - flashinfer.jit: [Autotuner]: Skipped 1 unsupported tactic(s) for moe_cutlass_bf16 (enable debug logs to see details)
+
+[AutoTuner]: Tuning moe_cutlass_bf16: 100%|██████████| 1/1 [00:00<00:00, 25.40profile/s]
+2026-12-22 19:57:34,893 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+~/fi-078/site/flashinfer/testing/utils.py:1680: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+2026-12-22 19:57:36,604 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[VVERBOSE] num_active_experts = 256
+[PERF] cutlass_autotune:: median time 2.868 ms; std 0.001 ms; achieved tflops 143.740 TFLOPs/sec; achieved tb_per_sec 0.585 TB/sec
+
+[AutoTuner]: Tuning moe_cutile_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]2026-12-22 19:57:36,665 - INFO - autotuner.py:3860 - flashinfer.jit: [Autotuner]: Skipped 1 unsupported tactic(s) for moe_cutile_bf16 (enable debug logs to see details)
+
+[AutoTuner]: Tuning moe_cutile_bf16: 100%|██████████| 1/1 [00:00<00:00, 17.14profile/s]
+2026-12-22 19:57:36,665 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+~/fi-078/site/flashinfer/testing/utils.py:1680: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+2026-12-22 19:57:43,934 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[VVERBOSE] num_active_experts = 256
+[PERF] cutile_autotune:: median time 2.319 ms; std 0.004 ms; achieved tflops 177.807 TFLOPs/sec; achieved tb_per_sec 0.723 TB/sec
+
+[AutoTuner]: Tuning moe_cudnn_frost_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]2026-12-22 19:57:43,954 - INFO - autotuner.py:3860 - flashinfer.jit: [Autotuner]: Skipped 1 unsupported tactic(s) for moe_cudnn_frost_bf16 (enable debug logs to see details)
+
+[AutoTuner]: Tuning moe_cudnn_frost_bf16: 100%|██████████| 1/1 [00:00<00:00, 51.72profile/s]
+2026-12-22 19:57:43,955 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+~/fi-078/site/flashinfer/testing/utils.py:1680: UserWarning: CUPTI is not installed. Try 'pip install -U cupti-python'. Falling back to CUDA events for benchmarking.
+  return bench_gpu_time_with_cupti(
+[VVERBOSE] num_active_experts = 256
+[PERF] cudnn_frost_autotune:: median time 1.995 ms; std 0.001 ms; achieved tflops 206.711 TFLOPs/sec; achieved tb_per_sec 0.841 TB/sec
